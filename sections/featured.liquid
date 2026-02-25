@@ -1,0 +1,149 @@
+{{ 'featured-products.css' | asset_url | stylesheet_tag }}
+<style>
+  .featured-products--{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  @media screen and (max-width: 750px) {
+   .featured-products--{{ section.id }} {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+  }
+</style>
+<div class="featured-products featured-products--{{ section.id }}">
+  <div class="featured-products__wrapper main-container">
+    <h2 class="featured-products__title section-title">
+      {{ section.settings.title }}
+    </h2>
+    <div class="featured-products__grid">
+      {% for product in section.settings.collection.products limit: 6 %}
+        <div class="featured-products__item">
+  
+          <a href="{{ product.url }}" class="featured-products__image-wrapper">
+            {% for tag in product.tags %}
+              {% if tag contains 'Sale' %}
+                <div class="featured-products__tag">
+                  {{ tag }}
+                </div>
+              {% endif %}
+            {% endfor %}
+            {{
+              product.featured_image
+              | image_url: width: 300
+              | image_tag: loading: 'lazy', class: 'featured-products__item-image'
+            }}
+            {% if product.available %}  
+              <product-form>
+                <div class="main-success-message">
+                  <p>{{ 'general.cart.item_added' | t }}!</p>
+                </div>
+                {%- form 'product', product, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                  <input
+                    type="hidden"
+                    name="id"
+                    value="{{ product.selected_or_first_available_variant.id }}"
+                  >
+                  <button type="submit" class="featured-products__item-button add-to-cart-button"  data-product-id="{{ product.id }}" data-product-artnr="{{ product.metafields.custom.product_king_artnr }}">
+                    <div class="loading-overlay__spinner" style="display: none; !important"></div>
+                    {% render 'icons' with 'small-cart' %}
+                  </button>
+                {%- endform -%}
+              </product-form>
+            {% endif %}
+          </a>
+          <a class="featured-products__product-title" href="{{ product.url }}">
+            {{ product.title }}
+          </a>
+ {% if product.tags contains 'ReducedVatRate' %}
+          {% render 'price-with-vat-min', item: product, price_class: 'featured-products__product-price' %}
+                {% else %}
+                      {% render 'price-with-vat', item: product, price_class: 'featured-products__product-price' %}
+                        {% endif %}
+          
+          {% assign first_variant = product.variants.first %}
+         
+          {% if product.available and first_variant.inventory_quantity > 0 %}
+            <div class="featured-products__available">
+              {% render 'icons' with 'checked' %}
+              <p>{{ 'products.product.inventory_in_stock' | t }}</p>
+            </div>
+          {% elsif first_variant.inventory_policy == 'continue' %}
+            <div class="featured-products__available">
+              {% render 'icons' with 'checked' %}
+              <p>{{- 'products.product.inventory_out_of_stock_continue_selling' | t -}}</p>
+            </div>
+          {% else %}
+            <div class="featured-products__out-of-stock product--out-of-stock">
+          
+              <p>{{- 'products.product.inventory_out_of_stock' | t -}}</p>
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Featured products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured products"
+    }
+  ]
+}
+{% endschema %}

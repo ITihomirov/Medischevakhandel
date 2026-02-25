@@ -1,0 +1,59 @@
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "main_footer_yefgtk": {
+      "type": "main-footer",
+      "blocks": {
+        "main_link_list_Tw96UA": {
+          "type": "main_link_list",
+          "settings": {
+            "subtext": "Account",
+            "up_link_list": "footer"
+          }
+        },
+        "main_link_list_QjPY6y": {
+          "type": "main_link_list",
+          "settings": {
+            "subtext": "Nuttige links",
+            "up_link_list": "footer-menu-2"
+          }
+        },
+        "main_link_list_PDg49g": {
+          "type": "main_link_list",
+          "settings": {
+            "subtext": "Categorieën",
+            "up_link_list": "footer-menu-3"
+          }
+        },
+        "bottom_link_list_JUzM6m": {
+          "type": "bottom_link_list",
+          "settings": {
+            "policy_list": "footer-bottom"
+          }
+        }
+      },
+      "block_order": [
+        "main_link_list_Tw96UA",
+        "main_link_list_QjPY6y",
+        "main_link_list_PDg49g",
+        "bottom_link_list_JUzM6m"
+      ],
+      "settings": {
+        "logo": "shopify:\/\/shop_images\/logo.svg",
+        "richtext": "<p>Sinds 2001 een groothandel in medische producten. We leveren  medische producten en verbruiksartikelen aan huisartsen, gezondheidscentra, facilitaire bedrijven en consumenten.<\/p>",
+        "info_title": "Contactgegevens",
+        "info_text": "<p><a href=\"tel:(0031) 088 190 0099\" title=\"tel:(0031) 088 190 0099\">(0031) 088 190 0099<\/a><\/p><p>Bel ons op werkdagen van  09:00-17:00<\/p><p><a href=\"mailto:contact@medischevakhandel.nl\" title=\"mailto:contact@medischevakhandel.nl\">contact@medischevakhandel.nl<\/a><\/p><p>Stuur ons een e-mail.<\/p><p><strong>Phoenixweg 43, 9641 KS Veendam<\/strong><\/p><p><a href=\"https:\/\/maps.app.goo.gl\/9rxByWeSFAyx5uzF9\" target=\"_blank\" title=\"https:\/\/maps.app.goo.gl\/9rxByWeSFAyx5uzF9\"><strong>Vind ons op Maps.<\/strong><\/a><\/p>",
+        "link_url1": "https:\/\/www.ecommerce-europe.eu\/",
+        "link_logo1": "shopify:\/\/shop_images\/sertificates_1.png",
+        "link_url2": "https:\/\/www.thuiswinkel.org\/leden\/medische-vakhandel",
+        "link_logo2": "shopify:\/\/shop_images\/sertificates_2.png",
+        "link_url3": "https:\/\/www.aanbiedersmedicijnen.nl\/aanbieders\/aanbiederslijst\/e-cure-b.v\/index",
+        "link_logo3": "shopify:\/\/shop_images\/logo-aanbieder-medicijnenpng.jpg"
+      }
+    }
+  },
+  "order": [
+    "main_footer_yefgtk"
+  ]
+}

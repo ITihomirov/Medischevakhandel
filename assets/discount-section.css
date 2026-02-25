@@ -1,0 +1,140 @@
+.discount-section__wrapper {
+  background: linear-gradient(180deg, #2bb3e5 0%, #1edc9c 100%);
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: 1fr 0.58fr;
+  align-items: center;
+}
+
+.discount-section {
+  padding-bottom: 53px;
+  letter-spacing: 0;
+}
+
+.discount-section-cart-page{
+  padding-bottom: 67px;
+}
+
+.discount-section__bg-iamge {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: left;
+  padding: 28px 0 38px 30px;
+}
+
+.discount-section__button {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 19px;
+  text-align: center;
+  color: #ffffff;
+  padding: 9.5px 15px;
+  border-radius: 6px;
+  background: #2c374d;
+  transition: all 0.3s ease;
+  width: fit-content;
+  margin-left: auto;
+  display: block;
+  border: 1px solid #2c374d;
+  text-decoration: none;
+  position: relative;
+  animation-delay: 0.2ms;
+  z-index: 2;
+  margin-right: 45px;
+}
+
+.discount-section__button.mobile {
+    display: none;
+}
+
+@media (max-width: 768px) {
+  .discount-section__button.mobile {
+    display: block;
+  }
+
+  .discount-section__button.desktop {
+    display: none;
+  }
+
+  .discount-section{
+    padding-top: 0;
+    padding-bottom: 47px;
+  }
+
+  .discount-section__wrapper{
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .discount-section__button{
+    margin: 0 auto;
+  }
+
+  .discount-section__bg-iamge{
+    width: 100%;
+    text-align: center;
+    padding: 20px 24px;
+    background-size: 97% 100%;
+  }
+
+  .discount-section__subtitle{
+    margin-bottom: 13px;
+    max-width: 294px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+}
+
+.discount-section__title {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.2px;
+  color: #ffffff;
+  margin-bottom: 3px;
+}
+
+.discount-section__subtitle {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 19px;
+  color: #ffffff;
+  opacity: 0.7;
+}
+
+.discount-section__button span {
+  position: relative;
+  z-index: 2;
+}
+
+.discount-section__button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 100%;
+  width: 0;
+  background: #fff;
+  transition: all 0.2s ease;
+  border-radius: 6px;
+  z-index: 1;
+}
+
+.discount-section__button:hover::after {
+  width: 100%;
+  padding: 1px;
+}
+
+.discount-section__button:hover {
+  color: #2c374d;
+}

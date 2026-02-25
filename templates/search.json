@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-search",
+      "settings": {
+        "products_per_page": 15,
+        "enable_filtering": true,
+        "filter_type": "vertical",
+        "enable_sorting": true,
+        "article_show_date": true,
+        "article_show_author": false
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

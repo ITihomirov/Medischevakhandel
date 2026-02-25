@@ -1,0 +1,80 @@
+{% assign base_price = item.price %}
+{% assign compare_price = item.compare_at_price %}
+
+{% assign price_without_vat = base_price %}
+{% case shop.locale %}
+  {% when 'en' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.2 %}
+  {% when 'at' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.10 %}
+  {% when 'be' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.06 %}
+  {% when 'bg' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.2 %}
+  {% when 'cy' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.05 %}
+  {% when 'cz' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.10 %}
+  {% when 'de' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.07 %}
+  {% when 'dk' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.25 %}
+  {% when 'ee' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.09 %}
+  {% when 'el' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.24 %}
+  {% when 'es' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.10 %}
+  {% when 'fi' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.10 %}
+  {% when 'fr' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.10 %}
+  {% when 'hr' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.13 %}
+  {% when 'hu' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.18 %}
+  {% when 'ie' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.10 %}
+  {% when 'it' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.10 %}
+  {% when 'lt' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.09 %}
+  {% when 'lu' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.08 %}
+  {% when 'lv' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.12 %}
+  {% when 'mt' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.07 %}
+  {% when 'nl' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.21 %}
+  {% when 'pl' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.08 %}
+  {% when 'pt' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.06 %}
+  {% when 'ro' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.09 %}
+  {% when 'se' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.12 %}
+  {% when 'si' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.095 %}
+  {% when 'sk' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.10 %}
+  {% when 'gr' %}
+    {% assign price_without_vat = price_without_vat | divided_by: 1.13 %}
+  {% else %}
+    {% assign price_without_vat = base_price %}
+{% endcase %}
+
+<div class="{{ price_class }} product-price-with-vat">
+    {% if compare_at_price_add %}
+      <strong class="{{ compare_at_price_class }}">
+        {{ compare_price | money }}
+      </strong>
+    {% endif %}
+    <p>
+      <span>{{ price_without_vat | money }}</span> {{ settings.excl_vat }} 
+    </p>
+    <p>
+      <span>{{ base_price | money }}</span> {{ settings.incl_vat }} 
+    </p>
+</div>

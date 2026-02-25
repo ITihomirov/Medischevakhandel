@@ -1,0 +1,104 @@
+{
+  "sections": {
+    "cart-items": {
+      "type": "main-cart-items",
+      "blocks": {
+        "subtotal_igP6Ai": {
+          "type": "subtotal",
+          "settings": {}
+        },
+        "buttons_ndVqrM": {
+          "type": "buttons",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "subtotal_igP6Ai",
+        "buttons_ndVqrM"
+      ],
+      "settings": {
+        "delivery_text": "Bezorgkosten worden berekend in de volgende stap door uw bezorgadres in te vullen.",
+        "text1": "Gratis verzending vanaf €100 excl. btw en €121 incl. btw (NL)",
+        "text2": "Werkdagen voor 15 uur en op voorraad, directe verzending",
+        "text3": "Zowel voor de professional als consument",
+        "text4": "Voor Praktijk Plus klanten kortingen tot 25%*",
+        "color_scheme": "background-1",
+        "padding_top": 26,
+        "padding_bottom": 30
+      }
+    },
+    "announcement_info_rdCmbC": {
+      "type": "announcement-info",
+      "blocks": {
+        "item_nJyANn": {
+          "type": "item",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/gratis-verzonden.svg",
+            "title": "Gratis verzending",
+            "text": "vanaf €121 incl. btw (NL)"
+          }
+        },
+        "item_jHKLWg": {
+          "type": "item",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/direct-verzending.svg",
+            "title": "Direct verzonden",
+            "text": "op werkdagen voor 15 uur en op voorraad"
+          }
+        },
+        "item_Dcapwp": {
+          "type": "item",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/praktijk-plus-korting.svg",
+            "title": "Kortingen tot 25%*",
+            "text": "voor Praktijk Plus klanten"
+          }
+        },
+        "item_8reGie": {
+          "type": "item",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/op-rekening-bestellen.svg",
+            "title": "Op rekening bestellen",
+            "text": "voor Nederlandse praktijken"
+          }
+        }
+      },
+      "block_order": [
+        "item_nJyANn",
+        "item_jHKLWg",
+        "item_Dcapwp",
+        "item_8reGie"
+      ],
+      "settings": {}
+    },
+    "featured_section_cart_NW8m96": {
+      "type": "featured-section-cart",
+      "settings": {
+        "title": "Saved for later",
+        "collection": "",
+        "padding_top": 33,
+        "padding_bottom": 52,
+        "padding_top_mobile": 30,
+        "padding_bottom_mobile": 30
+      }
+    },
+    "discount_section_mp8d9X": {
+      "type": "discount-section",
+      "disabled": true,
+      "settings": {
+        "bg_desktop": "shopify:\/\/shop_images\/bg-desktop.png",
+        "bg_mobile": "shopify:\/\/shop_images\/bg-mobile.png",
+        "title": "Super discount on more than 100 €",
+        "subtitle": "Have you ever finally just write dummy info",
+        "button_text": "Shop now",
+        "button_url": ""
+      }
+    }
+  },
+  "order": [
+    "cart-items",
+    "announcement_info_rdCmbC",
+    "featured_section_cart_NW8m96",
+    "discount_section_mp8d9X"
+  ]
+}

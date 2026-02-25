@@ -1,0 +1,152 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "dropdown"
+          }
+        },
+        "addon_products_VxcmJG": {
+          "type": "addon-products",
+          "settings": {
+          }
+        },
+        "infinite_options_app_block_mJPAaC": {
+          "type": "shopify:\/\/apps\/infinite-options\/blocks\/app-block\/7e73b6f9-82b0-45f5-9b9b-04f446ba1a9b",
+          "settings": {
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "not_available_ship": ""
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        },
+        "text_with_circle_P4qAnz": {
+          "type": "text_with_circle",
+          "settings": {
+            "title": "Bezorging en service",
+            "text1": "<p><strong>Gratis verzending<\/strong> vanaf €100 excl. btw en €121 incl. btw (NL)<\/p>",
+            "text2": "<p>Werkdagen voor 15 uur en op voorraad, <strong>directe verzending<\/strong><\/p>",
+            "text3": "<p>Zowel voor de <strong>professional <\/strong>als <strong>consument<\/strong><\/p>",
+            "text4": "<p>Voor Praktijk Plus klanten <strong>kortingen tot 25%<\/strong>*<\/p>",
+            "text5": "<p>Uw praktijk kan in NL <strong>op rekening<\/strong> bestellen<\/p>"
+          }
+        },
+        "contact_wighit_D9Ykqq": {
+          "type": "contact_wighit",
+          "settings": {
+            "wighit_icon": "shopify:\/\/shop_images\/headphones.png",
+            "wighit_title": "Medische Vakhandel Klantenservice",
+            "wighit_subtitle": "We helpen meer dan 40.000 klanten, hulp nodig?",
+            "wighit_text": "Contact opnamen",
+            "wighit_url": "shopify:\/\/pages\/contact"
+          }
+        },
+        "app_wighit_DrpCQF": {
+          "type": "app_wighit",
+          "settings": {
+            "image_url": "#",
+            "image": "shopify:\/\/shop_images\/sertificates.png"
+          }
+        },
+        "complementary_PUnpMA": {
+          "type": "complementary",
+          "settings": {
+            "block_heading": "You may also like",
+            "grid_content": true,
+            "make_collapsible_row": false,
+            "icon": "price_tag",
+            "product_list_limit": 8,
+            "products_per_page": 4,
+            "pagination_style": "counter",
+            "image_ratio": "square",
+            "enable_quick_add": false
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "description",
+        "variant_picker",
+        "addon_products_VxcmJG",
+        "infinite_options_app_block_mJPAaC",
+        "price",
+        "quantity_selector",
+        "buy_buttons",
+        "text_with_circle_P4qAnz",
+        "contact_wighit_D9Ykqq",
+        "app_wighit_DrpCQF",
+        "complementary_PUnpMA"
+      ],
+      "settings": {
+        "media_size": "medium",
+        "media_position": "left",
+        "info_richtext": "<p>{{ product.metafields.custom.description_for_product_card | metafield_tag }}<\/p>",
+        "specifications": "{{ product.metafields.custom.specifications | metafield_tag }}",
+        "description1": "Article number",
+        "description2": "Reference number",
+        "description3": "EAN",
+        "description4": "Manufacturer",
+        "description5": "Material",
+        "description6": "Colour",
+        "description7": "Size",
+        "description8": "Contents",
+        "description9": "Packaging unit"
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "Ook interessante producten",
+        "products_to_show": 6,
+        "padding_top": 42,
+        "padding_bottom": 74,
+        "padding_top_mobile": 34,
+        "padding_bottom_mobile": 49
+      }
+    },
+    "discount_section_zVR7rt": {
+      "type": "discount-section",
+      "disabled": true,
+      "settings": {
+        "bg_desktop": "shopify:\/\/shop_images\/bg-desktop.png",
+        "bg_mobile": "shopify:\/\/shop_images\/bg-mobile.png",
+        "title": "Super discount on more than 100 €",
+        "subtitle": "Have you ever finally just write dummy info",
+        "button_text": "Shop now",
+        "button_url": "#"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related-products",
+    "discount_section_zVR7rt"
+  ]
+}

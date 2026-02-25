@@ -1,0 +1,13 @@
+{
+  "parent": "list-collections.json",
+  "context": {
+    "market": "nl"
+  },
+  "sections": {
+    "main": {
+      "settings": {
+        "title": "Categorieën"
+      }
+    }
+  }
+}

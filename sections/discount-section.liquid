@@ -1,0 +1,77 @@
+{{ 'discount-section.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .discount-section__bg-iamge {
+    background-image: url('{{ section.settings.bg_desktop | image_url: width: 1000 }}');
+  }
+
+  @media (max-width: 768px) {
+    .discount-section__bg-iamge {
+      background-image: url('{{ section.settings.bg_mobile | image_url: width: 800 }}');
+    }
+  }
+</style>
+
+<div class="discount-section main-container {% if request.path == '/cart' %}discount-section-cart-page{% endif %}">
+  <div class="discount-section__wrapper">
+    <div class="discount-section__bg-iamge">
+      <h2 class="discount-section__title">
+        {{ section.settings.title }}
+      </h2>
+      <p class="discount-section__subtitle">{{ section.settings.subtitle }}</p>
+      <a href="{{ section.settings.button_url }}" class="discount-section__button mobile">
+        <span>
+          {{ section.settings.button_text }}
+        </span></a
+      >
+    </div>
+    <a href="{{ section.settings.button_url }}" class="discount-section__button desktop"
+      ><span>
+        {{ section.settings.button_text }}
+      </span></a
+    >
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Discount section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_desktop",
+      "label": "Background desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_mobile",
+      "label": "Background mobile"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text"
+    },
+    {
+      "type": "text",
+      "id": "button_url",
+      "label": "Button URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Discount section"
+    }
+  ]
+}
+{% endschema %}

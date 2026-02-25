@@ -1,0 +1,15 @@
+{
+  "parent": "header-group.json",
+  "context": {
+    "market": "eu"
+  },
+  "sections": {
+    "header": {
+      "settings": {
+        "enable_language_selector": true
+      },
+      "blocks": {
+      }
+    }
+  }
+}

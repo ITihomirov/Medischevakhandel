@@ -1,0 +1,78 @@
+<div class="product-meta-info">
+  {%- assign object = product.metafields.custom.product_information.value -%}
+  <div class="product-meta-info__wrapper">
+    <div class="product-meta-info__header"></div>
+    <div class="product-meta-info__grid">
+      <div class="product-meta-info__item">
+        <div class="product-meta-info__item-title">
+          {{ section.settings.description1 }}
+        </div>
+        <div class="product-meta-info__item-content">{{ object.article_number }}</div>
+      </div>
+      <div class="product-meta-info__item">
+        <div class="product-meta-info__item-title">
+          {{ section.settings.description2 }}
+        </div>
+        <div class="product-meta-info__item-content">
+          {{ object.reference_number }}
+        </div>
+      </div>
+      <div class="product-meta-info__item">
+        <div class="product-meta-info__item-title">
+          {{ section.settings.description3 }}
+        </div>
+        <div class="product-meta-info__item-content">
+          {{ object.ean }}
+        </div>
+      </div>
+      <div class="product-meta-info__item">
+        <div class="product-meta-info__item-title">
+          {{ section.settings.description4 }}
+        </div>
+        <div class="product-meta-info__item-content">
+          {{ object.manufacturer }}
+        </div>
+      </div>
+      <div class="product-meta-info__item">
+        <div class="product-meta-info__item-title">
+          {{ section.settings.description5 }}
+        </div>
+        <div class="product-meta-info__item-content">
+          {{ object.material }}
+        </div>
+      </div>
+      <div class="product-meta-info__item">
+        <div class="product-meta-info__item-title">
+          {{ section.settings.description6 }}
+        </div>
+        <div class="product-meta-info__item-content">
+          {{ object.colour }}
+        </div>
+      </div>
+      <div class="product-meta-info__item">
+        <div class="product-meta-info__item-title">
+          {{ section.settings.description7 }}
+        </div>
+        <div class="product-meta-info__item-content">
+            {{ object.size }}
+        </div>
+      </div>
+      <div class="product-meta-info__item">
+        <div class="product-meta-info__item-title">
+          {{ section.settings.description8 }}
+        </div>
+        <div class="product-meta-info__item-content">
+            {{ object.content }}
+        </div>
+      </div>
+      <div class="product-meta-info__item">
+        <div class="product-meta-info__item-title">
+          {{ section.settings.description9 }}
+        </div>
+        <div class="product-meta-info__item-content">
+            {{ object.packaging_unit }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,270 @@
+{{ 'sale-section.css' | asset_url | stylesheet_tag }}
+<style>
+  .sale-section--{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  @media screen and (max-width: 750px) {
+   .sale-section--{{ section.id }} {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+  }
+</style>
+<div class="sale-section sale-section--{{ section.id }}">
+  <div class="sale-section__wrapper main-container">
+    <h2 class="sale-section__title section-title">
+      {{ section.settings.title }}
+    </h2>
+    <div class="sale-section__grid">
+      <div class="swiper _swiper sale-section-swiper">
+        <div class="swiper-wrapper">
+          {% for product in section.settings.collection.products limit: section.settings.product_limit %}
+            <div class="sale-section__item swiper-slide">
+              <a href="{{ product.url }}" class="sale-section__image-wrapper">
+                {% for tag in product.tags %}
+                  {% if tag contains '%' %}
+                    <div class="sale-section__tag">
+                      {{ tag }}
+                    </div>
+                  {% endif %}
+                {% endfor %}
+                {{
+                  product.featured_image
+                  | image_url: width: 300
+                  | image_tag: loading: 'lazy', class: 'sale-section__item-image'
+                }}
+              </a>
+              <a class="sale-section__product-title" href="{{ product.url }}">
+                {{ product.title }}
+              </a>
+                 {% if product.tags contains 'ReducedVatRate' %}
+                      {% render 'price-with-vat-min',
+                item: product,
+                price_class: 'sale-section__product-price',
+                compare_at_price_add: true,
+                compare_at_price_class: 'sale-section__product-compare_at_price'
+              %}
+                          {% else %}
+                          {% render 'price-with-vat',
+                item: product,
+                price_class: 'sale-section__product-price',
+                compare_at_price_add: true,
+                compare_at_price_class: 'sale-section__product-compare_at_price'
+              %}
+                        {% endif %}
+            
+              <div class="sale-section__description">
+                <p>
+                  {{ product.metafields.custom.description_for_product_card }}
+                </p>
+              </div>
+
+              {% assign first_variant = product.variants.first %}
+         
+              {% if product.available and first_variant.inventory_quantity > 0 %}
+                <div class="sale-section__available">
+                  {% render 'icons' with 'checked' %}
+                  <p>{{ 'products.product.inventory_in_stock' | t }}</p>
+                </div>
+              {% elsif first_variant.inventory_policy == 'continue' %}
+                <div class="sale-section__available">
+                  {% render 'icons' with 'checked' %}
+                  <p>{{- 'products.product.inventory_out_of_stock_continue_selling' | t -}}</p>
+                </div>
+              {% else %}
+                <div class="product--out-of-stock">
+                 
+                  <p>{{- 'products.product.inventory_out_of_stock' | t -}}</p>
+                </div>
+              {% endif %}
+
+            </div>
+          {% endfor %}
+        </div>
+        <div class="sale-pagination"></div>
+      </div>
+      <div class="sale-section__wighits">
+        {% render 'contact-wighit' %}
+        <div class="sale-section__wighits-rating">
+          <div class="sale-section__wighits-rating-small">
+            <script type="text/javascript" id="__fbcw__cec37c5c-79fa-49ca-a6d1-c54a77fbee03">
+              'use strict';
+              !(function () {
+                window.FeedbackCompanyWidgets = window.FeedbackCompanyWidgets || { queue: [], loaders: [] };
+                var options = { uuid: 'cec37c5c-79fa-49ca-a6d1-c54a77fbee03', version: '1.2.1', prefix: '' };
+                if (void 0 === window.FeedbackCompanyWidget) {
+                  if (
+                    (window.FeedbackCompanyWidgets.queue.push(options),
+                    !document.getElementById('__fbcw_FeedbackCompanyWidget'))
+                  ) {
+                    var scriptTag = document.createElement('script');
+                    (scriptTag.onload = function () {
+                      if (window.FeedbackCompanyWidget)
+                        for (; 0 < window.FeedbackCompanyWidgets.queue.length; )
+                          (options = window.FeedbackCompanyWidgets.queue.pop()),
+                            window.FeedbackCompanyWidgets.loaders.push(new window.FeedbackCompanyWidgetLoader(options));
+                    }),
+                      (scriptTag.id = '__fbcw_FeedbackCompanyWidget'),
+                      (scriptTag.src =
+                        'https://www.feedbackcompany.com/includes/widgets/feedback-company-widget.min.js'),
+                      document.body.appendChild(scriptTag);
+                  }
+                } else window.FeedbackCompanyWidgets.loaders.push(new window.FeedbackCompanyWidgetLoader(options));
+              })();
+            </script>
+          </div>
+        </div>
+        <a href="{{ section.settings.sertificates_url }}" class="sale-section__wighits-sertificates-link">
+          {{-
+            section.settings.sertificates_image
+            | image_url: width: 300
+            | image_tag: class: 'sale-section__wighits-sertificates-image'
+          -}}
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const swiperSale = () => {
+    new Swiper('.sale-section-swiper', {
+      slidesPerView: 1,
+      spaceBetween: 20,
+      breakpoints: {
+        769: {
+          slidesPerView: 2,
+        },
+        992: {
+          slidesPerView: 3,
+        },
+      },
+      pagination: {
+        el: '.sale-pagination',
+        clickable: true,
+      },
+    });
+  };
+
+  swiperSale();
+
+  document.addEventListener('shopify:section:load', () => {
+    swiperSale();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Sale products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "range",
+      "id": "product_limit",
+      "min": 3,
+      "max": 20,
+      "step": 1,
+      "label": "Product limit",
+      "default": 3
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "header",
+      "content": "Wighits content"
+    },
+    {
+      "type": "image_picker",
+      "id": "wighit_icon",
+      "label": "Contact icon"
+    },
+    {
+      "type": "text",
+      "id": "wighit_title",
+      "label": "Contact title"
+    },
+    {
+      "type": "text",
+      "id": "wighit_subtitle",
+      "label": "Contact subtitle"
+    },
+    {
+      "type": "text",
+      "id": "wighit_text",
+      "label": "Contact button text"
+    },
+    {
+      "type": "url",
+      "id": "wighit_url",
+      "label": "Contact button URL"
+    },
+    {
+      "type": "header",
+      "content": "Sertificates"
+    },
+    {
+      "type": "image_picker",
+      "id": "sertificates_image",
+      "label": "Sertificates image"
+    },
+    {
+      "type": "url",
+      "id": "sertificates_url",
+      "label": "Sertificates URL"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sale products"
+    }
+  ]
+}
+{% endschema %}

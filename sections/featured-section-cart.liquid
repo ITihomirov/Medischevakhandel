@@ -1,0 +1,159 @@
+{{ 'featured-section-cart.css' | asset_url | stylesheet_tag }}
+{{ 'featured-products.css' | asset_url | stylesheet_tag }}
+<style>
+  .featured-section-cart--{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+
+    @media screen and (max-width: 750px) {
+    .featured-section-cart--{{ section.id }} {
+        padding-top: {{ section.settings.padding_top_mobile }}px;
+        padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+</style>
+<div class="featured-section-cart featured-section-cart--{{ section.id }}">
+  <div class="featured-section-cart__wrapper main-container">
+    <h2 class="featured-section-cart__title section-title">
+      {{ section.settings.title }}
+    </h2>
+    <div class="featured-section-cart__grid">
+      {% for product in section.settings.collection.products limit: 4 %}
+        <div class="featured-section-cart__item">
+          <a href="{{ product.url }}" class="featured-section-cart__image-wrapper">
+            {% if product.featured_image != blank %}
+              {{
+                product.featured_image
+                | image_url: width: 500
+                | image_tag: loading: 'lazy', class: 'featured-section-cart__item-image'
+              }}
+              {% else %}
+              {{ 'image' | placeholder_svg_tag: 'featured-section-cart__item-image' }}
+            {% endif %}
+        
+            {% if product.available %}
+              <product-form>
+                {%- form 'product', product, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                  <input
+                    type="hidden"
+                    name="id"
+                    value="{{ product.selected_or_first_available_variant.id }}"
+                  >
+                  <button type="submit" class="featured-section-cart__item-button">
+                    <div class="loading-overlay__spinner" style="display: none; !important"></div>
+                    {% render 'icons' with 'small-cart' %}
+                  </button>
+                {%- endform -%}
+              </product-form>
+            {% endif %}
+          </a>
+          <div class="featured-section-cart__product-info">
+            <a class="featured-section-cart__product-title" href="{{ product.url }}">
+              {{ product.title }}
+            </a>
+               {% if product.tags contains 'ReducedVatRate' %}
+                          {% render 'price-with-vat-min',
+                          item: product,
+                          compare_at_price_add: true,
+                          compare_at_price_class: 'collection-products__compare_at_price-price',
+                          price_class: 'collection-products__product-price'
+                        %}
+                          {% else %}
+                          {% render 'price-with-vat',
+                          item: product,
+                          compare_at_price_add: true,
+                          compare_at_price_class: 'collection-products__compare_at_price-price',
+                          price_class: 'collection-products__product-price'
+                        %}
+                        {% endif %}
+            <p class="featured-section-cart__product-description">
+              {{ product.metafields.custom.description_for_product_card }}
+            </p>
+            {% assign first_variant = product.variants.first %}
+         
+          {% if product.available and first_variant.inventory_quantity > 0 %}
+            <div class="featured-products__available">
+              {% render 'icons' with 'checked' %}
+              <p>{{ 'products.product.inventory_in_stock' | t }}</p>
+            </div>
+          {% elsif first_variant.inventory_policy == 'continue' %}
+            <div class="featured-products__available">
+              {% render 'icons' with 'checked' %}
+              <p>{{- 'products.product.inventory_out_of_stock_continue_selling' | t -}}</p>
+            </div>
+          {% else %}
+            <div class="featured-products__out-of-stock product--out-of-stock">
+             
+              <p>{{- 'products.product.inventory_out_of_stock' | t -}}</p>
+            </div>
+          {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Featured products cart",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured products cart"
+    }
+  ]
+}
+{% endschema %}

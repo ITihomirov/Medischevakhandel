@@ -1,0 +1,136 @@
+.main-newsletter {
+  background: #2bb3e5;
+  padding: 38px 20px;
+  border-bottom: 1px solid #fff;
+}
+
+.main-newsletter__wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+}
+
+.main-newsletter__title {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 140%;
+  text-align: center;
+  letter-spacing: -0.2px;
+  color: #1c1c1c;
+  text-align: center;
+}
+
+.main-newsletter__subtitle {
+  text-align: center;
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 150%;
+  text-align: center;
+  letter-spacing: -0.2px;
+  color: #ffffff;
+}
+
+.main-newsletter__form {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  margin: 0 auto;
+  gap: 14px;
+}
+
+.main-newsletter-form__button {
+  padding: 10.5px 15px;
+  border: 1px solid #2c374d;
+  background: #2c374d;
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 17px;
+  text-align: center;
+  color: #ffffff;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  cursor: pointer;
+  min-width: 99px;
+  height: 40px;
+}
+
+.main-newsletter-form__button:hover {
+  color: #2c374d;
+}
+
+.main-newsletter-form__button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 100%;
+  width: 0;
+  transition: all 0.2s ease;
+  background: #fff;
+  z-index: 1;
+}
+
+.main-newsletter-form__button:hover::after {
+  width: 100%;
+}
+
+.main-newsletter-form__button span {
+  position: relative;
+  z-index: 2;
+}
+
+.main-newsletter__form-input-wrapper {
+  position: relative;
+}
+
+.main-newsletter__form-input-wrapper svg {
+  position: absolute;
+  left: 8px;
+  top: 9px;
+  height: 22px;
+  width: 22px;
+}
+
+.main-newsletter__form-input {
+  padding: 11px 68px 12px 36px;
+  height: 40px;
+  width: 100%;
+  max-width: 274px;
+  display: block;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: none !important;
+  border: none !important;
+  outline: none;
+}
+
+.main-newsletter__form-input::placeholder, .main-newsletter__form-input {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 17px;
+  color: #8b96a5;
+}
+
+.newsletter-form__message--success, .newsletter-form__message--error{
+    padding: 5px;
+    border-radius: 6px;
+    background: #2c374d;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+

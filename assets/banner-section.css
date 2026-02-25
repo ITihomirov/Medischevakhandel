@@ -1,0 +1,149 @@
+.banner-section {
+  padding: 30px 0;
+}
+
+.banner-section__wrapper {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.banner-section__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #0d6efd 0%, #2bb3e5 161.67%);
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.banner-section__item-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 25px;
+  padding-bottom: 36px;
+  padding-left: 62px;
+}
+
+.banner-section__item-title {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 39px;
+  letter-spacing: -0.2px;
+  color: #1c1c1c;
+  margin: 0;
+}
+
+.banner-section__item-subtitle {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 19px;
+  color: #1c1c1c;
+  margin: 0;
+}
+
+.banner-section__item-button {
+  display: flex;
+  align-items: center;
+  gap: 11.5px;
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 22px;
+  color: #ffffff;
+  margin-top: 9px;
+  text-decoration: none;
+}
+
+.banner-section__item-button svg {
+  transition: all 0.3s ease;
+  min-height: 11.5px;
+  min-width: 6px;
+  height: 11.5px;
+  width: 6px;
+}
+
+.banner-section__item-button:hover svg {
+  transform: translateX(5px);
+}
+
+.banner-section__item-image {
+  width: 170px;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 1150px) {
+  .banner-section__item-content {
+    padding-left: 25px;
+  }
+
+  .banner-section__item-image {
+    width: 130px;
+  }
+}
+
+@media (max-width: 992px) {
+  .banner-section {
+    padding: 20px 0;
+  }
+
+  .banner-section__item-title {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .banner-section__item-subtitle {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 17px;
+  }
+
+  .banner-section__item-button {
+    font-size: 13px;
+    line-height: 16px;
+    gap: 6px;
+  }
+
+  .banner-section__item-content {
+    padding-top: 20px;
+    padding-left: 19px;
+    padding-bottom: 25px;
+  }
+
+  .banner-section__item-button svg {
+    min-width: 4px;
+    width: 4px;
+    min-height: 7.5px;
+    height: 7.5px;
+  }
+}
+
+@media (max-width: 768px) {
+  .banner-section__wrapper {
+    grid-template-columns: repeat(1, 1fr);
+    gap: 10px;
+  }
+
+  .banner-section__item-button {
+    margin-top: 6px;
+  }
+
+  .banner-section__item {
+    gap: 5px;
+  }
+}
+
+@media (max-width: 500px) {
+  .banner-section__item-image {
+    width: 97px;
+  }
+}

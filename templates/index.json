@@ -1,0 +1,279 @@
+{
+  "sections": {
+    "announcement_info_iq9RVB": {
+      "type": "announcement-info",
+      "blocks": {
+        "item_bgGgik": {
+          "type": "item",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/gratis-verzonden.svg",
+            "title": "Gratis verzending",
+            "text": "vanaf €121 incl. btw (NL)"
+          }
+        },
+        "item_cHAddP": {
+          "type": "item",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/direct-verzending.svg",
+            "title": "Direct verzonden",
+            "text": "op werkdagen voor 15 uur en op voorraad"
+          }
+        },
+        "item_RLYYKB": {
+          "type": "item",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/praktijk-plus-korting.svg",
+            "title": "Kortingen tot 25%*",
+            "text": "voor Praktijk Plus klanten"
+          }
+        },
+        "item_axwrXi": {
+          "type": "item",
+          "settings": {
+            "icon": "shopify:\/\/shop_images\/op-rekening-bestellen.svg",
+            "title": "Op rekening bestellen",
+            "text": "voor Nederlandse praktijken"
+          }
+        }
+      },
+      "block_order": [
+        "item_bgGgik",
+        "item_cHAddP",
+        "item_RLYYKB",
+        "item_axwrXi"
+      ],
+      "settings": {
+      }
+    },
+    "big_banners_c9XPLG": {
+      "type": "big-banners",
+      "settings": {
+        "background1": "shopify:\/\/shop_images\/5a85dd7de176f2fa4a4b4b9df9a94adcf2e0402d-2.jpg",
+        "title": "Voor professional en consument",
+        "mobile_title": "Voor professional en consument",
+        "text": "Donec ut porttitor orci, sed venenatis eros. Donec sit amet pulvinar felis.",
+        "button_url1": "shopify:\/\/collections\/geneesmiddelen",
+        "button_text1": "Bekijk onze geneesmiddelen",
+        "background2": "shopify:\/\/shop_images\/desktop2.png",
+        "background3": "shopify:\/\/shop_images\/mobile9.png",
+        "subtitle": "Tot 25% korting voor uw praktijk!",
+        "button_url2": "shopify:\/\/pages\/praktijk-plus-karting-10-25",
+        "button_text2": "Lees verder"
+      }
+    },
+    "categories_section_w76YQJ": {
+      "type": "categories-section",
+      "blocks": {
+        "up_item_4KrjCx": {
+          "type": "up_item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/category-img-1.png",
+            "collection1": "hygiene"
+          }
+        },
+        "down_item_4yGNQD": {
+          "type": "down_item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/1108052OD.jpg",
+            "collection1": "diagnostiek"
+          }
+        },
+        "up_item_qmamQx": {
+          "type": "up_item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/1607007_1b1bfb5e-1500-4b7c-b034-ab9529412b23.jpg",
+            "collection1": "geneesmiddelen"
+          }
+        },
+        "down_item_63N4AA": {
+          "type": "down_item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/1205058_d60aec0f-5226-4d8a-b898-40f60ee5d251.jpg",
+            "collection1": "praktijkinrichting"
+          }
+        },
+        "down_item_xBgMRN": {
+          "type": "down_item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/1604049.jpg",
+            "collection1": "verbandmiddelen"
+          }
+        },
+        "up_item_zWtRUK": {
+          "type": "up_item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/1502321_8db23fef-b3db-42c7-9c8c-09d9c8573bab.jpg",
+            "collection1": "praktijkinrichting-dokterstassen"
+          }
+        },
+        "up_item_nxg7zp": {
+          "type": "up_item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/1303395.jpg",
+            "collection1": "instrumenten-chirurgie"
+          }
+        },
+        "down_item_z3Ji7M": {
+          "type": "down_item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/1713067_44b40122-8fcc-4a89-a838-0c779a880fd2.jpg",
+            "collection1": "aanbiedingen"
+          }
+        }
+      },
+      "block_order": [
+        "up_item_4KrjCx",
+        "down_item_4yGNQD",
+        "up_item_qmamQx",
+        "down_item_63N4AA",
+        "down_item_xBgMRN",
+        "up_item_zWtRUK",
+        "up_item_nxg7zp",
+        "down_item_z3Ji7M"
+      ],
+      "settings": {
+        "background": "shopify:\/\/shop_images\/desktop1.png",
+        "background_mobile": "shopify:\/\/shop_images\/mobile1.png",
+        "title": "Blader door onze categorieën",
+        "text": "Alles voor thuis en in de praktijk",
+        "button_text": "Bekijk verbruiksmiddelen",
+        "button_url": "shopify:\/\/collections\/verbruiksmiddelen"
+      }
+    },
+    "featured_eYjt6r": {
+      "type": "featured",
+      "settings": {
+        "title": "Bestsellers",
+        "collection": "verbruiksmiddelen-afdekdoeken",
+        "padding_top": 30,
+        "padding_bottom": 20,
+        "padding_top_mobile": 25,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "banner_section_YGewU9": {
+      "type": "banner-section",
+      "settings": {
+        "image": "shopify:\/\/shop_images\/banner-1.png",
+        "title": "Basispakket",
+        "subtitle": "Altijd het scherpst geprijsd.",
+        "button_text": "Bekijk alle producten",
+        "button_url": "shopify:\/\/collections\/basispakket",
+        "image1": "shopify:\/\/shop_images\/banner-2.png",
+        "title1": "Verbandmiddelen",
+        "subtitle1": "Verbinden is altijd goed.",
+        "button_text1": "Bekijk alle producten",
+        "button_url1": "shopify:\/\/collections\/verbandmiddelen"
+      }
+    },
+    "sale_section_xFwt38": {
+      "type": "sale-section",
+      "settings": {
+        "title": "Aanbiedingen",
+        "product_limit": 3,
+        "collection": "praktijkinrichting-dokterstassen",
+        "wighit_icon": "shopify:\/\/shop_images\/headphones.png",
+        "wighit_title": "Medische Vakhandel Klantenservice",
+        "wighit_subtitle": "We helpen meer dan 40.000 klanten, hulp nodig?",
+        "wighit_text": "Contact opnemen",
+        "wighit_url": "shopify:\/\/pages\/contact",
+        "sertificates_image": "shopify:\/\/shop_images\/sertificates.png",
+        "sertificates_url": "",
+        "padding_top": 0,
+        "padding_bottom": 50,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 15
+      }
+    },
+    "new_section_BBrVYL": {
+      "type": "new-section",
+      "settings": {
+        "background": "shopify:\/\/shop_images\/bg-new.png",
+        "title": "Nieuwe producten",
+        "content": "<p>Een greep uit onze nieuwste  artikelen!<\/p><p>We blijven ons assortiment voortdurend uitbreiden met de beste medische artikelen.<\/p>",
+        "product_limit": 4,
+        "collection": "diagnostiek-bloeddrukmeters"
+      }
+    },
+    "featured_JQgc3L": {
+      "type": "featured",
+      "settings": {
+        "title": "Uitgelichte producten",
+        "collection": "geneesmiddelen",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 13
+      }
+    },
+    "useful_pages_DKFxWr": {
+      "type": "useful-pages",
+      "blocks": {
+        "item_7wm8jt": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/handige-img-1.png",
+            "icon": "shopify:\/\/shop_images\/task_alt.svg",
+            "item_url": "",
+            "content": "15-25% korting voor praktijken"
+          }
+        },
+        "item_Py3ypE": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/handige-img-2.png",
+            "icon": "shopify:\/\/shop_images\/people_alt.svg",
+            "item_url": "",
+            "content": "Over Medische Vakhandel"
+          }
+        },
+        "item_GLN9rc": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/handige-img-3.png",
+            "icon": "shopify:\/\/shop_images\/dashboard.svg",
+            "item_url": "",
+            "content": "De mobiele bestelapp"
+          }
+        },
+        "item_Ya8gLK": {
+          "type": "item",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/handige-img-4.png",
+            "icon": "shopify:\/\/shop_images\/dashboard.svg",
+            "item_url": "",
+            "content": "Klantenservice"
+          }
+        }
+      },
+      "block_order": [
+        "item_7wm8jt",
+        "item_Py3ypE",
+        "item_GLN9rc",
+        "item_Ya8gLK"
+      ],
+      "settings": {
+        "title": "Handige pagina's"
+      }
+    },
+    "main_newsletter_YjnCXd": {
+      "type": "main-newsletter",
+      "settings": {
+        "title": "Meld u aan voor onze nieuwsbrief en ontvang gratis €5 korting!",
+        "subtitle": "Iedere week informeren wij over de meest relevante producten."
+      }
+    }
+  },
+  "order": [
+    "announcement_info_iq9RVB",
+    "big_banners_c9XPLG",
+    "categories_section_w76YQJ",
+    "featured_eYjt6r",
+    "banner_section_YGewU9",
+    "sale_section_xFwt38",
+    "new_section_BBrVYL",
+    "featured_JQgc3L",
+    "useful_pages_DKFxWr",
+    "main_newsletter_YjnCXd"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "cart.json",
+  "context": {
+    "market": "nl"
+  },
+  "sections": {
+    "cart-items": {
+      "settings": {
+        "delivery_text": "Bezorgkosten worden berekend in de volgende stap door uw bezorgadres in te vullen."
+      },
+      "blocks": {}
+    },
+    "featured_section_cart_NW8m96": {
+      "settings": {
+        "title": "Opgeslagen producten"
+      },
+      "blocks": {}
+    }
+  }
+}

@@ -1,0 +1,15 @@
+<div class="contact-wighit-wrapper">
+  {% if section.settings.wighit_icon != blank %}
+    {{ section.settings.wighit_icon | image_url: width: 50 | image_tag: class: 'contact-wighit-icon' }}
+  {% endif %}
+  <h3 class="contact-wighit-title">
+    {{ section.settings.wighit_title }}
+  </h3>
+  <p class="contact-wighit-subtitle">
+    {{ section.settings.wighit_subtitle }}
+  </p>
+  <a href="{{ section.settings.wighit_url }}" class="contact-wighit-button">
+    {% render 'icons' with 'contact' %}
+    {{ section.settings.wighit_text -}}
+  </a>
+</div>

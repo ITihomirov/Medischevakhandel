@@ -1,0 +1,118 @@
+{{ 'big-banners.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .big-banners__item.left {
+    background-image: url('{{ section.settings.background1 | image_url: width: 1000 }}');
+  }
+</style>
+
+<div class="big-banners">
+  <div class="big-banners__wrapper main-container">
+    <a href="{{ section.settings.button_url1 }}" class="big-banners__item left big-banners__item-main-link">
+      <h2 class="big-banners__item-title">
+        <p>{{ section.settings.title }}</p>
+        <span>{{ section.settings.mobile_title }}</span>
+      </h2>
+      <p class="big-banners__item-text">{{ section.settings.text }}</p>
+      <div href="{{ section.settings.button_url1 }}" class="big-banners__item-button left">
+        <span>
+          {{- section.settings.button_text1 -}}
+        </span>
+      </div>
+    </a>
+
+    <a href="{{ section.settings.button_url2 }}" class="big-banners__item right big-banners__item-main-link">
+      {{ section.settings.background2 | image_url: width: 900 | image_tag: class: 'big-banners__item-image' }}
+      {{ section.settings.background3 | image_url: width: 900 | image_tag: class: 'big-banners__item-image-mobile' }}
+      <span class="big-banners__item-subtitle">{{ section.settings.subtitle }}</span>
+      <div href="{{ section.settings.button_url2 }}" class="big-banners__item-button">
+        <span>
+          {{- section.settings.button_text2 -}}
+        </span>
+      </div>
+    </a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Big banners",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Left banner"
+    },
+    {
+      "type": "image_picker",
+      "id": "background1",
+      "label": "Background left"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Mauris et tellus at  bibendum vulputate"
+    },
+    {
+      "type": "text",
+      "id": "mobile_title",
+      "label": "Mobile title",
+      "default": "Mauris et tellus at vulputate"
+    },
+
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Donec ut porttitor orci, sed venenatis eros. Donec sit amet pulvinar felis."
+    },
+    {
+      "type": "url",
+      "id": "button_url1",
+      "label": "Button URL left"
+    },
+    {
+      "type": "text",
+      "id": "button_text1",
+      "label": "Button text left",
+      "default": "Discover more"
+    },
+    {
+      "type": "header",
+      "content": "Right banner"
+    },
+    {
+      "type": "image_picker",
+      "id": "background2",
+      "label": "Background right"
+    },
+    {
+      "type": "image_picker",
+      "id": "background3",
+      "label": "Background right mobile"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Title",
+      "default": "PROMOTIONS UP TO 50%"
+    },
+    {
+      "type": "url",
+      "id": "button_url2",
+      "label": "Button URL right"
+    },
+    {
+      "type": "text",
+      "id": "button_text2",
+      "label": "Button text right",
+      "default": "View More"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Big banners"
+    }
+  ]
+}
+{% endschema %}

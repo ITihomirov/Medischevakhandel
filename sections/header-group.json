@@ -1,0 +1,22 @@
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo": "shopify:\/\/shop_images\/logo.svg",
+        "menu": "main-menu",
+        "sticky_header_type": "none",
+        "catalog_button": "Bekijk categorieën",
+        "enable_country_selector": false,
+        "enable_language_selector": true,
+        "burger_title": "Contact Details",
+        "burger_content": "<p><a href=\"tel:(0031) 088 190 0099\" title=\"tel:(0031) 088 190 0099\">(0031) 088 190 0099<\/a><\/p><p>Call us during business hours between 09:00-17:00<\/p><p><a href=\"mailto:contact@medischevakhandel.nl\" title=\"mailto:contact@medischevakhandel.nl\">contact@medischevakhandel.nl<\/a><\/p><p>Call us during business hours between 09:00-17:00<\/p><p><strong>Phoenixweg 43, 9641 KS Veendam<\/strong><\/p><p>Vind ons op Maps<\/p>"
+      }
+    }
+  },
+  "order": [
+    "header"
+  ]
+}

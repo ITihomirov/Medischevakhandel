@@ -1,0 +1,101 @@
+{{ 'announcement-info.css' | asset_url | stylesheet_tag }}
+
+{% if template.name == 'index' %}
+  <style>
+    .announcement-info{
+      padding-bottom: 17px;
+    }
+  </style>
+{% endif %}
+
+<div class="announcement-info">
+  <div class="announcement-info__wrapper main-container">
+    <div class="announcement-info__desktop">
+      {% for block in section.blocks %}
+        <div class="announcement-info__item">
+          {% if block.settings.icon != blank %}
+            {{ block.settings.icon | image_url: width: 50 | image_tag: class: 'announcement-info__icon' }}
+          {% endif %}
+          <div class="announcement-info__content">
+            <span class="announcement-info__title">
+              {{ block.settings.title }}
+            </span>
+            <p class="announcement-info__text">{{ block.settings.text }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="announcement-info__mobile">
+      <div class="swiper announcement-swiper-mobile _swiper">
+        <div class="swiper-wrapper">
+          {% for block in section.blocks %}
+            <div class=" swiper-slide">
+              <div class="announcement-info__item">
+                <div class="announcement-info__content">
+                  <span class="announcement-info__title">
+                    {{ block.settings.title }}
+                  </span>
+                  <p class="announcement-info__text">{{ block.settings.text }}</p>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const swiperAnnouncement = () => {
+    new Swiper('.announcement-swiper-mobile', {
+      slidesPerView: 2,
+      spaceBetween: 20,
+      breakpoints: {
+        600: {
+          slidesPerView: 3,
+        },
+      },
+    });
+  };
+
+  swiperAnnouncement();
+
+  document.addEventListener('shopify:section:load', () => {
+    swiperAnnouncement();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Announcement info",
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement info"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "contact_page_8V4MTQ": {
+      "type": "contact-page",
+      "settings": {
+        "image": "shopify:\/\/shop_images\/service-bg.png"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "contact_page_8V4MTQ",
+    "main"
+  ]
+}

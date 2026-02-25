@@ -1,0 +1,178 @@
+
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'section-related-products.css' | asset_url | stylesheet_tag }}
+{{ 'featured-products.css' | asset_url | stylesheet_tag }}
+
+{% if section.settings.image_shape == 'blob' %}
+  {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+<style>
+  .product-recommendations--{{ section.id }}{
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  @media(max-width: 768px){
+    .product-recommendations--{{ section.id }}{
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+  }
+</style>
+<div class="product-recommendations--{{ section.id }}">
+  <product-recommendations
+    class="related-products main-container isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+    data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.products_to_show }}"
+  >
+    {% if recommendations.performed and recommendations.products_count > 0 %}
+      <h2 class="related-products__heading section-title">
+        {{ section.settings.heading }}
+      </h2>
+      <ul class="grid product-grid grid--6-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down" role="list">
+        {% for recommendation in recommendations.products %}
+          <li class="grid__item">
+            <div class="featured-products__item">
+              <a href="{{ recommendation.url }}" class="featured-products__image-wrapper">
+                {% for tag in recommendation.tags %}
+                  {% if tag contains 'Sale' %}
+                    <div class="featured-products__tag">
+                      {{ tag }}
+                    </div>
+                  {% endif %}
+                {% endfor %}
+                {% if recommendation.featured_image != blank %}
+                  {{
+                    recommendation.featured_image
+                    | image_url: width: 500
+                    | image_tag: loading: 'lazy', class: 'featured-products__item-image'
+                  }}
+                  {% else %}
+                  {{ 'image' | placeholder_svg_tag: 'featured-products__item-image' }}
+                {% endif %}
+              {% if recommendation.available %}  
+                <product-form class="recommendation__product-form">
+                  <div class="main-success-message">
+                    <p>{{ 'general.cart.item_added' | t }}!</p>
+                  </div>
+                  {%- form 'product', recommendation, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                    <input type="hidden" name="id" value="{{ recommendation.selected_or_first_available_variant.id }}">
+                    <button type="submit" class="featured-products__item-button add-to-cart-button" data-product-artnr="{{ recommendation.metafields.custom.product_king_artnr }}">
+                      <div class="loading__spinner" style="display: none !important;"></div>
+                      {% render 'icons' with 'small-cart' %}
+                    </button>
+                  {%- endform -%}
+                </product-form>
+              {% endif %}
+              </a>
+              <a class="featured-products__product-title" href="{{ recommendation.url }}">
+                {{ recommendation.title }}
+              </a>
+                {% if product.tags contains 'ReducedVatRate' %}
+                       {% render 'price-with-vat-min', item: recommendation, price_class: 'featured-products__product-price' %}
+                          {% else %}
+                       {% render 'price-with-vat', item: recommendation, price_class: 'featured-products__product-price' %}{% render 'price-with-vat', item: recommendation, price_class: 'featured-products__product-price' %}
+                        {% endif %}
+              
+              {% assign first_variant = recommendation.variants.first %}
+         
+              {% if recommendation.available and first_variant.inventory_quantity > 0 %}
+                <div class="featured-products__available">
+                  {% render 'icons' with 'checked' %}
+                  <p>{{ 'products.product.inventory_in_stock' | t }}</p>
+                </div>
+              {% elsif first_variant.inventory_policy == 'continue' %}
+                <div class="featured-products__available">
+                  {% render 'icons' with 'checked' %}
+                  <p>{{- 'products.product.inventory_out_of_stock_continue_selling' | t -}}</p>
+                </div>
+              {% else %}
+                <div class="product--out-of-stock">
+                
+                  <p>{{- 'products.product.inventory_out_of_stock' | t -}}</p>
+                </div>
+              {% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+      
+    {% endif %}
+  </product-recommendations>
+  {% if section.settings.image_shape == 'arch' %}
+    {% render 'mask-arch' %}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.related-products.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.related-products.settings.paragraph__1.content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "You may also like",
+      "label": "t:sections.related-products.settings.heading.label"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 4,
+      "label": "t:sections.related-products.settings.products_to_show.label"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": 71,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile",
+      "default": 34,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile",
+      "default": 49,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    }
+  ]
+}
+{% endschema %}

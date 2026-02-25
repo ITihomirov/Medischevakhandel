@@ -1,0 +1,243 @@
+.sale-section__title {
+  margin-bottom: 11px;
+}
+
+.sale-section__grid {
+  display: flex;
+  gap: 20px;
+}
+
+.sale-section-swiper {
+  width: 75%;
+}
+
+.sale-section__wighits {
+  width: 25%;
+}
+
+.sale-section__item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sale-section__image-wrapper {
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 1 / 1;
+}
+.sale-section__wighits-sertificates-link{
+  text-decoration: none;
+  display: flex;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.sale-section__wighits-sertificates-image{
+  height: 68px;
+  width: 100%;
+  object-fit: contain;
+}
+
+.sale-section__wighits-icon {
+  margin: 0 auto;
+}
+
+.sale-section__tag {
+  position: absolute;
+  top: 11px;
+  right: 9px;
+  padding: 5px 13px;
+  background: #ffe3e3;
+  border-radius: 29px;
+  height: 28px;
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 17px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  letter-spacing: -0.2px;
+  color: #eb001b;
+}
+
+.sale-section__item-image {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+}
+
+.sale-section__product-title {
+  font-family: "Inter";
+  font-style: normal;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #2c374d;
+  text-decoration: none;
+  margin-top: 7px;
+}
+
+.sale-section__product-price {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.sale-section__product-compare_at_price {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 19px;
+  text-decoration-line: line-through;
+  color: #8b96a5;
+}
+
+.sale-section__product-price p {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 17px;
+  color: #1c1c1c;
+  opacity: 0.7;
+}
+
+.sale-section__product-price p span {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 17px;
+  color: #1C1C1C;
+  opacity: 1;
+}
+
+.sale-section__description p {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 17px;
+  color: #505050;
+}
+
+.sale-section__available p {
+  margin: 0;
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 17px;
+  color: #88cc29;
+}
+
+.sale-section__available {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sale-section__available svg {
+  min-height: 18px;
+  min-width: 18px;
+  height: 18px;
+  width: 18px;
+}
+
+.sale-section__wighits {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sale-pagination {
+  display: none;
+  align-items: center;
+  gap: 15px;
+  margin: 10px auto 0 auto;
+  width: fit-content;
+  width: fit-content;
+  justify-content: center;
+}
+
+.sale-pagination .swiper-pagination-bullet {
+  background: #dee2e7;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  margin: 0 !important;
+  transition: all 0.3s ease;
+  opacity: 1 !important;
+}
+
+.sale-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active {
+  background: #8b96a5;
+}
+
+.sale-section__wighits-rating{
+  display: flex;
+  justify-content: center;
+}
+
+.__fbcw__widget{
+  border-radius: 6px !important;
+}
+
+@media (max-width: 992px) {
+  .sale-pagination {
+    display: flex;
+  }
+  .sale-section-swiper {
+    width: 65%;
+    padding-bottom: 25px;
+  }
+
+  .sale-section__wighits {
+    width: 35%;
+  }
+}
+
+@media (max-width: 768px) {
+  .sale-section-swiper {
+    width: 50%;
+  }
+
+  .sale-section__wighits {
+    width: 50%;
+  }
+}
+
+@media (max-width: 600px) {
+  .sale-section__wighits-sertificates-link{
+    margin: 10px auto 0 auto;
+  }
+  .sale-section__wighits{
+    gap: 10px;
+  }
+
+  .sale-section-swiper {
+    padding-bottom: 0;
+  }
+  .sale-section-swiper {
+    width: 100%;
+  }
+
+  .sale-section__wighits {
+    width: 100%;
+  }
+
+  .sale-section__grid {
+    gap: 34px;
+    flex-direction: column;
+  }
+
+  .sale-section__image-wrapper{
+    display: flex;
+  }
+}

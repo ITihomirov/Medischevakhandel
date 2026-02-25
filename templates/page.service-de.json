@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "service_section_PMrDH4": {
+      "type": "service-section",
+      "blocks": {
+        "item_xca7fK": {
+          "type": "item",
+          "settings": {
+            "text": "Free shipping from € 100 excl VAT (only NL)"
+          }
+        },
+        "item_AtXcmr": {
+          "type": "item",
+          "settings": {
+            "text": "If ordered, in stock during business days before 3 pm, shipped the same day"
+          }
+        },
+        "item_B6Ybmt": {
+          "type": "item",
+          "settings": {
+            "text": "Both for the professional and the consumer"
+          }
+        },
+        "item_cfib9f": {
+          "type": "item",
+          "settings": {
+            "text": "Discounts of up to 25% for practitioners or general practice centers*"
+          }
+        },
+        "item_AajeWh": {
+          "type": "item",
+          "settings": {
+            "text": "Your practice can order on account (only NL)"
+          }
+        }
+      },
+      "block_order": [
+        "item_xca7fK",
+        "item_AtXcmr",
+        "item_B6Ybmt",
+        "item_cfib9f",
+        "item_AajeWh"
+      ],
+      "settings": {
+        "image": "shopify:\/\/shop_images\/service-bg.png",
+        "wighit_icon": "shopify:\/\/shop_images\/headphones.png",
+        "wighit_title": "Medische Vakhandel Customer Service",
+        "wighit_subtitle": "We help more than 40,000 customers, need help?",
+        "wighit_text": "Contact Us",
+        "wighit_url": "#",
+        "sertificates_image": "shopify:\/\/shop_images\/sertificates.png",
+        "sertificates_url": ""
+      }
+    },
+    "discount_section_dUa6JQ": {
+      "type": "discount-section",
+      "settings": {
+        "bg_desktop": "shopify:\/\/shop_images\/bg-desktop.png",
+        "bg_mobile": "shopify:\/\/shop_images\/bg-mobile.png",
+        "title": "Super discount on more than 100 €",
+        "subtitle": "Have you ever finally just write dummy info",
+        "button_text": "Shop now",
+        "button_url": "#"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "service_section_PMrDH4",
+    "discount_section_dUa6JQ"
+  ]
+}

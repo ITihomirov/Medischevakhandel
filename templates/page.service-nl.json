@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "service_section_PMrDH4": {
+      "type": "service-section",
+      "blocks": {
+        "item_xca7fK": {
+          "type": "item",
+          "settings": {
+            "text": "Gratis verzending vanaf €100 excl. btw en €121 incl. btw (NL)"
+          }
+        },
+        "item_AtXcmr": {
+          "type": "item",
+          "settings": {
+            "text": "Werkdagen voor 15 uur en op voorraad, directe verzending"
+          }
+        },
+        "item_B6Ybmt": {
+          "type": "item",
+          "settings": {
+            "text": "Zowel voor de professional als consument"
+          }
+        },
+        "item_cfib9f": {
+          "type": "item",
+          "settings": {
+            "text": "Voor praktijk plus klant kortingen tot 25%*"
+          }
+        },
+        "item_AajeWh": {
+          "type": "item",
+          "settings": {
+            "text": "Uw praktijk kan in NL op rekening bestellen"
+          }
+        }
+      },
+      "block_order": [
+        "item_xca7fK",
+        "item_AtXcmr",
+        "item_B6Ybmt",
+        "item_cfib9f",
+        "item_AajeWh"
+      ],
+      "settings": {
+        "image": "shopify:\/\/shop_images\/service-bg.png",
+        "wighit_icon": "shopify:\/\/shop_images\/headphones.png",
+        "wighit_title": "Medische Vakhandel Klantenservice",
+        "wighit_subtitle": "We helpen meer dan 40.000 klanten, hulp nodig?",
+        "wighit_text": "Contact opnemen",
+        "wighit_url": "shopify:\/\/pages\/contact",
+        "sertificates_image": "shopify:\/\/shop_images\/sertificates.png",
+        "sertificates_url": ""
+      }
+    },
+    "discount_section_dUa6JQ": {
+      "type": "discount-section",
+      "settings": {
+        "bg_desktop": "shopify:\/\/shop_images\/bg-desktop.png",
+        "bg_mobile": "shopify:\/\/shop_images\/bg-mobile.png",
+        "title": "Super discount on more than 100 €",
+        "subtitle": "Have you ever finally just write dummy info",
+        "button_text": "Shop now",
+        "button_url": "#"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "service_section_PMrDH4",
+    "discount_section_dUa6JQ"
+  ]
+}

@@ -1,0 +1,165 @@
+{{ 'new-section.css' | asset_url | stylesheet_tag }}
+
+<div class="new-section">
+  <div class="new-section__wrapper main-container">
+    <div class="new-section__main">
+      {% if section.settings.background != blank %}
+        {{ section.settings.background | image_url: width: 1200 | image_tag: class: 'new-section_bg' }}
+      {% endif %}
+      <div class="new-section__info">
+        <h2 class="new-section__title">
+          {{ section.settings.title }}
+        </h2>
+        <div class="new-section__text">
+          {{ section.settings.content | replace: 'felis,', 'felis, <br>' }}
+        </div>
+      </div>
+      <div class="new-section__main-products">
+        <div class="swiper new-section-swiper">
+          <div class="swiper-wrapper">
+            {% for product in section.settings.collection.products limit: section.settings.product_limit %}
+              <div class="swiper-slide">
+                <div class="new-section__main-item">
+                  <a href="{{ product.url }}" class="new-section__main-item-image-wrapper">
+                    {{
+                      product.featured_image
+                      | image_url: width: 600
+                      | image_tag: class: 'new-section__main-item-image'
+                    }}
+                    {% for tag in product.tags %}
+                      {% if tag contains 'New' %}
+                        <div class="new-section__main__tag">
+                          {{ tag }}
+                        </div>
+                      {% endif %}
+                    {% endfor %}
+                  </a>
+                  <a href="{{ product.url }}" class="new-section__product-title">{{ product.title }}</a>
+                   {% if product.tags contains 'ReducedVatRate' %}
+                       {% render 'price-with-vat-min', item: product, price_class: 'new-section__product-price' %}
+                          {% else %}
+                         {% render 'price-with-vat', item: product, price_class: 'new-section__product-price' %}
+                        {% endif %}
+                  
+              
+                  {% assign first_variant = product.variants.first %}
+         
+                  {% if product.available and first_variant.inventory_quantity > 0 %}
+                    <div class="new-section__available">
+                      {% render 'icons' with 'checked' %}
+                      <p>{{ 'products.product.inventory_in_stock' | t }}</p>
+                    </div>
+                  {% elsif first_variant.inventory_policy == 'continue' %}
+                    <div class="new-section__available">
+                      {% render 'icons' with 'checked' %}
+                      <p>{{- 'products.product.inventory_out_of_stock_continue_selling' | t -}}</p>
+                    </div>
+                  {% else %}
+                    <div class="product--out-of-stock">
+                    
+                      <p>{{- 'products.product.inventory_out_of_stock' | t -}}</p>
+                    </div>
+                  {% endif %}
+                  {% if product.available %} 
+                  <product-form>
+                    <div class="main-success-message main-success-message-new-section">
+                      <p>{{ 'general.cart.item_added' | t }}!</p>
+                    </div>
+                    {%- form 'product', product, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                      <input
+                        type="hidden"
+                        name="id"
+                        value="{{ product.selected_or_first_available_variant.id }}"
+                      >
+                      <button type="submit" class="new-section__item-button {% unless product.available %} event-none {% endunless %} add-to-cart-button" data-product-artnr="{{ product.metafields.custom.product_king_artnr }}">
+                        <div class="loading-overlay__spinner" style="display: none; !important"></div>
+                        {% render 'icons' with 'cart-buy' %}
+                        <span>
+                          {{ 'products.product.add_to_cart' | t }}
+                        </span>
+                      </button>
+                    {%- endform -%}
+                  </product-form>
+                {% endif %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+          <div class="new-pagination"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const swiperNew = () => {
+    new Swiper('.new-section-swiper', {
+      slidesPerView: 1,
+      spaceBetween: 10,
+      breakpoints: {
+        768: {
+          slidesPerView: 2,
+        },
+        992: {
+          slidesPerView: 3,
+        },
+        1200: {
+          slidesPerView: 4,
+        },
+      },
+      pagination: {
+        el: '.new-pagination',
+        clickable: true,
+      },
+    });
+  };
+
+  swiperNew();
+
+  document.addEventListener('shopify:section:load', () => {
+    swiperNew();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "New products",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background",
+      "label": "Background image"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Text"
+    },
+    {
+      "type": "range",
+      "id": "product_limit",
+      "min": 4,
+      "max": 20,
+      "step": 1,
+      "label": "Product limit",
+      "default": 4
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "New products"
+    }
+  ]
+}
+{% endschema %}

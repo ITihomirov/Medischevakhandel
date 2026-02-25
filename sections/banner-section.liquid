@@ -1,0 +1,99 @@
+{{ 'banner-section.css' | asset_url | stylesheet_tag }}
+
+<div class="banner-section">
+  <div class="banner-section__wrapper main-container">
+    <a href="{{ section.settings.button_url }}" class="banner-section__item">
+      <div class="banner-section__item-content">
+        <h2 class="banner-section__item-title">
+          {{ section.settings.title }}
+        </h2>
+        <p class="banner-section__item-subtitle">
+          {{ section.settings.subtitle }}
+        </p>
+        <div class="banner-section__item-button">
+          {% render 'icons' with 'small-arrow' %}
+          {{ section.settings.button_text }}
+        </div>
+      </div>
+      {{ section.settings.image | image_url: width: 200 | image_tag: class: 'banner-section__item-image' }}
+    </a>
+    <a href="{{ section.settings.button_url1 }}" class="banner-section__item">
+      <div class="banner-section__item-content">
+        <h2 class="banner-section__item-title">
+          {{ section.settings.title1 }}
+        </h2>
+        <p class="banner-section__item-subtitle">
+          {{ section.settings.subtitle1 }}
+        </p>
+        <div class="banner-section__item-button">
+          {% render 'icons' with 'small-arrow' %}
+          {{ section.settings.button_text1 }}
+        </div>
+      </div>
+      {{ section.settings.image1 | image_url: width: 200 | image_tag: class: 'banner-section__item-image' }}
+    </a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Double banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Left image"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Left title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Left subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Left button text"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Left button URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "image1",
+      "label": "Right image"
+    },
+    {
+      "type": "text",
+      "id": "title1",
+      "label": "Right Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle1",
+      "label": "Right subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text1",
+      "label": "Right button text"
+    },
+    {
+      "type": "url",
+      "id": "button_url1",
+      "label": "Right button URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Double banner"
+    }
+  ]
+}
+{% endschema %}

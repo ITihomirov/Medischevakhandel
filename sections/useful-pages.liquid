@@ -1,0 +1,75 @@
+{{ 'useful-pages.css' | asset_url | stylesheet_tag }}
+
+<div class="useful-pages">
+  <div class="useful-pages__wrapper main-container">
+    <h2 class="useful-pages__title section-title">
+      {{ section.settings.title }}
+    </h2>
+    <div class="useful-pages__grid">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.item_url }}" class="useful-pages__grid-item">
+          <div class="useful-pages__image-wrapper">
+            {% if block.settings.image != blank %}
+              {{ block.settings.image | image_url: width: 500 | image_tag: class: 'useful-pages__image' }}
+            {% endif %}
+            {% if block.settings.icon != blank %}
+              <div class="useful-pages__icon-wrapper">
+                {{ block.settings.icon | image_url: width: 100 | image_tag: class: 'useful-pages__icon' }}
+              </div>
+            {% endif %}
+          </div>
+          <div class="useful-pages__content-wrapper">
+            <p class="useful-pages__content">{{ block.settings.content }}</p>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Grid section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "url",
+          "id": "item_url",
+          "label": "URL"
+        },
+        {
+          "type": "text",
+          "id": "content",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Grid section"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,90 @@
+<style>
+  html {
+    scroll-behavior: smooth;
+  }
+</style>
+<div class="product-tabs-info" id="{{ anchor_id }}">
+  <div class="product-tabs-info-header">
+    <button class="tablinks-info active " onclick="openTabInfo(event, '{{ first_tab_id }}')">
+      {{ 'products.product.description' | t }}
+    </button>
+    <button class="tablinks-info" onclick="openTabInfo(event, '{{ second_tab_id }}')">
+      {{ 'products.product.specifications' | t }}
+    </button>
+  </div>
+  <div id="{{ first_tab_id }}" class=" tabcontent-info" style="display:block;">
+    {% if template.suffix contains 'with-bundle-button' %}
+      {% render 'product-meta-info' %}
+    {% else %}
+      <div class="product-tabs-info__info-richtext">
+        {% assign has_variant_description = false %}
+
+        {% for variant in product.variants %}
+          {% if variant.metafields.custom.variant_description %}
+            {% assign has_variant_description = true %}
+          {% endif %}
+        {% endfor %}
+        
+        {% if product.variants.size > 1 and has_variant_description %}
+          {% for variant in product.variants %}
+            <div class="variant-description" id="variant-description-{{ variant.id }}" style="{% if forloop.first == false %}display:none{% endif %}">
+              {{ variant.metafields.custom.variant_description | metafield_tag }}
+            </div>
+          {% endfor %}   
+        {% else %}
+          {{ product.description }}
+        {% endif %}   
+      </div>
+    {% endif %}
+  </div>
+
+  <div id="{{ second_tab_id }}" class=" tabcontent-info" style="display:none;">
+    <div class="product-tabs-info__info-specifications product-tabs-info__info-richtext">
+      {% if template.suffix contains 'with-bundle-button' %}
+          {% assign has_variant_description = false %}
+
+        {% for variant in product.variants %}
+          {% if variant.metafields.custom.variant_description %}
+            {% assign has_variant_description = true %}
+          {% endif %}
+        {% endfor %}
+        
+        {% if product.variants.size > 1 and has_variant_description %}
+          {% for variant in product.variants %}
+            <div class="variant-description" id="variant-description-{{ variant.id }}" style="{% if forloop.first == false %}display:none{% endif %}">
+              {{ variant.metafields.custom.variant_description | metafield_tag }}
+            </div>
+          {% endfor %}   
+        {% else %}
+          {{ product.description }}
+        {% endif %}
+      {% else %}
+        {% if product.variants.size > 1 %}
+       <div class="product-tabs-info--ean-sku">
+          {% for variant in product.variants %}
+            <div class="product-tabs-info--ean-sku-content" id="variant-info-{{ variant.id }}" style="{% if forloop.first == false %}display:none{% endif %}">
+              {% if variant.metafields.custom.ean != blank %}
+                <p><span>EAN:</span> {{ variant.metafields.custom.ean }}</p>
+              {% endif %}
+              <p><span>SKU:</span>
+                  {{ variant.sku }}
+              </p>
+            </div>
+          {% endfor %}
+          </div>
+        {% else %}
+         <div class="product-tabs-info--ean-sku-content">
+          {% if product.metafields.facts.ean != blank %}
+            <p><span>EAN:</span> {{ product.metafields.facts.ean }}</p>
+          {% endif %}
+          <p><span>SKU:</span>
+              {{ product.selected_or_first_available_variant.sku }}
+          </p>
+        </div>
+      {% endif %}
+       
+        {{ section.settings.specifications }}
+      {% endif %}
+    </div>
+  </div>
+</div>

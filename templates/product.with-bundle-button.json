@@ -1,0 +1,142 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        },
+        "wholesale_button_HjMhhh": {
+          "type": "wholesale_button",
+          "settings": {
+          }
+        },
+        "text_with_circle_cHc6TX": {
+          "type": "text_with_circle",
+          "settings": {
+            "title": "",
+            "text1": "<p><strong>Gratis verzending<\/strong> vanaf €100 excl. btw en €121 incl. btw (NL)<\/p>",
+            "text2": "<p>Werkdagen voor 15 uur en op voorraad, <strong>directe verzending<\/strong><\/p>",
+            "text3": "<p>Zowel voor de <strong>professional <\/strong>als <strong>consument<\/strong><\/p>",
+            "text4": "<p>Voor Praktijk Plus klanten <strong>kortingen tot 25%<\/strong>*<\/p>"
+          }
+        },
+        "contact_wighit_xPDeQT": {
+          "type": "contact_wighit",
+          "settings": {
+            "wighit_icon": "shopify:\/\/shop_images\/headphones.png",
+            "wighit_title": "Medische Vakhandel Klantenservice",
+            "wighit_subtitle": "We helpen meer dan 40.000 klanten, hulp nodig?",
+            "wighit_text": "Contact Opnemen",
+            "wighit_url": "shopify:\/\/pages\/contact"
+          }
+        },
+        "app_wighit_pFARPg": {
+          "type": "app_wighit",
+          "settings": {
+          }
+        },
+        "complementary_6Ytmbj": {
+          "type": "complementary",
+          "settings": {
+            "block_heading": "You may also like",
+            "grid_content": true,
+            "make_collapsible_row": false,
+            "icon": "price_tag",
+            "product_list_limit": 8,
+            "products_per_page": 4,
+            "pagination_style": "numbers",
+            "image_ratio": "square",
+            "enable_quick_add": false
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "description",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "wholesale_button_HjMhhh",
+        "text_with_circle_cHc6TX",
+        "contact_wighit_xPDeQT",
+        "app_wighit_pFARPg",
+        "complementary_6Ytmbj"
+      ],
+      "settings": {
+        "media_size": "medium",
+        "media_position": "left",
+        "info_richtext": "",
+        "specifications": "{{ product.metafields.custom.specifications | metafield_tag }}",
+        "description1": "Article number",
+        "description2": "Reference number",
+        "description3": "EAN",
+        "description4": "Manufacturer",
+        "description5": "Material",
+        "description6": "Colour",
+        "description7": "Size",
+        "description8": "Contents",
+        "description9": "Packaging unit"
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "Related products",
+        "products_to_show": 6,
+        "padding_top": 71,
+        "padding_bottom": 74,
+        "padding_top_mobile": 34,
+        "padding_bottom_mobile": 49
+      }
+    },
+    "discount_section_LP8MHk": {
+      "type": "discount-section",
+      "disabled": true,
+      "settings": {
+        "bg_desktop": "shopify:\/\/shop_images\/bg-desktop.png",
+        "bg_mobile": "shopify:\/\/shop_images\/bg-mobile.png",
+        "title": "Super discount on more than 100 €",
+        "subtitle": "Have you ever finally just write dummy info",
+        "button_text": "Shop now",
+        "button_url": "#"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related-products",
+    "discount_section_LP8MHk"
+  ]
+}

@@ -1,0 +1,155 @@
+{{ 'categories-section.css' | asset_url | stylesheet_tag }}
+<style>
+  @media(max-width: 768px){
+    .categories-section__left{
+      background-image: url('{{ section.settings.background_mobile | image_url: width: 600 }}');
+      background-repeat: no-repeat;
+      background-size: 100%;
+      background-position: 50% 0;
+    }
+  }
+  @media(max-width: 400px){
+    .categories-section__left{
+      background-size: cover;
+    }
+  }
+</style>
+<div class="categories-section">
+  <div class="categories-section__wrapper main-container">
+    <h2 class="categories-section__title section-title">
+      {{ section.settings.title }}
+    </h2>
+    <div class="categories-section__grid">
+      <a href="{{ section.settings.button_url }}" class="categories-section__left">
+        {% if section.settings.background != blank %}
+          {{ section.settings.background | image_url: width: 600 | image_tag: class: 'categories-section__item-image' }}
+        {% endif %}
+        <span class="categories-section__item-text">{{ section.settings.text }}</span>
+        <div href="{{ section.settings.button_url }}" class="categories-section__item-button">
+          <span>
+            {{- section.settings.button_text -}}
+          </span>
+        </div>
+      </a>
+      <div class="categories-section__right">
+        <div class="categories-section__right-up">
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'up_item' %}
+                <a class="categories-section__right-item" href="{{ block.settings.collection1.url }}">
+                  <span class="categories-section__right-item-title">
+                    {{ block.settings.collection1.title }}
+                  </span>
+                  {% if block.settings.image != blank %}
+                    {{
+                      block.settings.image
+                      | image_url: width: 150
+                      | image_tag: class: 'categories-section__right-image'
+                    }}
+                  {% endif %}
+                </a>
+            {% endcase %}
+          {% endfor %}
+        </div>
+        <div class="categories-section__right-down">
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'down_item' %}
+                <a class="categories-section__right-item" href="{{ block.settings.collection1.url }}">
+                  <span class="categories-section__right-item-title">
+                    {{ block.settings.collection1.title }}
+                  </span>
+                  {% if block.settings.image != blank %}
+                    {{
+                      block.settings.image
+                      | image_url: width: 150
+                      | image_tag: class: 'categories-section__right-image'
+                    }}
+                  {% endif %}
+                </a>
+            {% endcase %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Categories",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background",
+      "label": "Background image"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_mobile",
+      "label": "Background image mobile"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "up_item",
+      "name": "Up item",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "collection",
+          "id": "collection1",
+          "label": "Collection"
+        }
+      ]
+    },
+    {
+      "type": "down_item",
+      "name": "Down item",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "collection",
+          "id": "collection1",
+          "label": "Collection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Categories"
+    }
+  ]
+}
+{% endschema %}

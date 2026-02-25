@@ -1,0 +1,217 @@
+{{ 'main-footer.css' | asset_url | stylesheet_tag }}
+
+<div class="main-footer">
+  <div class="main-footer__wrapper ">
+    <div class="main-footer__content main-container">
+      <div class="main-footer__social">
+        {% if section.settings.logo != blank %}
+          <a href="{{ shop.url }}" style="display: flex;">
+          {{ section.settings.logo | image_url: width: 300 | image_tag: alt: 'Logo', class: 'main-footer_logo' }}
+          </a>
+        {% endif %}
+        <div class="main-footer__richtext">
+          {{ section.settings.richtext }}
+        </div>
+        {% render 'social-icons' %}
+
+      </div>
+      <div class="main-footer__links">
+        {% for block in section.blocks %}
+          {% case block.type %}
+            {% when 'main_link_list' %}
+              <div class="main-footer__links-item">
+                <h3 class="main-footer__links-title">
+                  {{ block.settings.subtext }}
+                </h3>
+                {%- if block.settings.up_link_list != blank -%}
+                  <ul class="main-footer__links-list list-unstyled">
+                    {%- for link in block.settings.up_link_list.links -%}
+                      <li>
+                        <a
+                          href="{{ link.url }}"
+                          class=" main-footer__links--link"
+                        >
+                          {{ link.title }}
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </div>
+          {% endcase %}
+        {% endfor %}
+      </div>
+      <div class="main-footer__info">
+        <h3 class="main-footer__info-title">
+          {{ section.settings.info_title }}
+        </h3>
+        <div class="main-footer__info-content">
+          {{ section.settings.info_text }}
+        </div>
+          <div class="main-footer__info-logos">
+    {% if section.settings.link_logo1 != blank %}
+      <a href="{{ section.settings.link_url1 }}" class="main-footer__info--link-logo">
+        {{- section.settings.link_logo1 | image_url: width: 100 | image_tag: class: 'main-footer__info-logo' -}}
+      </a>
+    {% endif %}
+    {% if section.settings.link_logo2 != blank %}
+      <a href="{{ section.settings.link_url2 }}" class="main-footer__info--link-logo">
+        {{- section.settings.link_logo2 | image_url: width: 100 | image_tag: class: 'main-footer__info-logo' -}}
+      </a>
+    {% endif %}
+    {% if section.settings.link_logo3 != blank %}
+      <a href="{{ section.settings.link_url3 }}" class="main-footer__info--link-logo">
+        {{- section.settings.link_logo3 | image_url: width: 100 | image_tag: class: 'main-footer__info-logo' -}}
+      </a>
+    {% endif %}
+  </div>
+      </div>
+    </div>
+
+    <div class="main-footer__bottom">
+        <div class="main-footer__bottom-wrapper main-container">
+      <div class="main-footer__bottom-copyright">
+       
+        {% for block in section.blocks %}
+          {% case block.type %}
+            {% when 'bottom_link_list' %}
+              <div class="main-footer__links-item-bottom">
+                {%- if block.settings.policy_list != blank -%}
+                  <ul class="main-footer__links-list-bottom list-unstyled">
+                    {%- for link in block.settings.policy_list.links -%}
+                      <li>
+                        <a
+                          href="{{ link.url }}"
+                          class=" main-footer__links--link-bottom"
+                        >
+                        {% if forloop.index == 1 %}
+                            <p class="main-footer__bottom-copyright-text">
+                                © 2024 -
+                              </p>
+                        {% endif %}
+                          <span> {{ link.title }}</span>
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </div>
+          {% endcase %}
+        {% endfor %}
+      </div>
+      <div class="footer__payment">
+        <span class="visually-hidden">{{ 'sections.footer.payment' | t }}</span>
+        <ul class="list list-payment" role="list">
+          {%- for type in shop.enabled_payment_types -%}
+            <li class="list-payment__item">
+              {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Main footer",
+  "blocks": [
+    {
+      "type": "main_link_list",
+      "name": "Link list",
+      "settings": [
+        {
+          "type": "text",
+          "id": "subtext",
+          "default": "Quick links",
+          "label": "Heading"
+        },
+        {
+          "type": "link_list",
+          "id": "up_link_list",
+          "default": "footer",
+          "label": "Link list"
+        }
+      ]
+    },
+    {
+      "type": "bottom_link_list",
+      "name": "Bottom link list",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "link_list",
+          "id": "policy_list",
+          "label": "Bottom lint list"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "richtext",
+      "id": "richtext",
+      "default": "<p>Best information about the company gies here but now lorem ipsum is</p>",
+      "label": "Text with logo"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "info_title",
+      "default": "Contact Details",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "info_text",
+      "default": "<p>Share contact information, store details, and brand content with your customers.</p>",
+      "label": "Contact text"
+    },
+    {
+      "type": "header",
+      "content": "Contact logos"
+    },
+    {
+      "type": "url",
+      "id": "link_url1",
+      "label": "URL logo 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "link_logo1",
+      "label": "Image logo 1"
+    },
+    {
+      "type": "url",
+      "id": "link_url2",
+      "label": "URL logo 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "link_logo2",
+      "label": "Image logo 2"
+    },
+    {
+      "type": "url",
+      "id": "link_url3",
+      "label": "URL logo 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "link_logo3",
+      "label": "Image logo 3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Main footer"
+    }
+  ]
+}
+{% endschema %}

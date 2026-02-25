@@ -1,0 +1,207 @@
+<style>
+ {% if template.suffix contains 'with-bundle-button' %}
+    .media-swiper__gallery-top-wrapper{
+        padding-left: 29px;
+        padding-right: 47px;
+        margin-bottom: 44px;
+        margin-top: 12px;
+      }
+
+      .gallery-top-item{
+        padding-top: 16px;
+      }
+
+      @media(max-width: 992px){
+        .media-swiper__gallery-top-wrapper{
+          padding-left: 0;
+          padding-right: 0;
+          margin-bottom: 7px;
+          margin-top: 0;
+        }
+      }
+
+      .media-swiper-wishlist{
+        position: absolute;
+        right: 0;
+        top: 0;
+        z-index: 2;
+      }
+
+      .contact-wighit-wrapper{
+        margin-top: 30px;
+      }
+    {% else %}
+    .qty-with-buy-buttons{
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+    }
+
+    .qty-with-buy-buttons quantity-input{
+      width: 100%;
+    }
+    
+    .qty-with-buy-buttons .product-form__submit{
+      width: 100%;
+      max-width: 100%;
+    }
+    .product-tabs-info__info-richtext{
+      padding-top: 18px;
+    }
+    .contact-wighit-wrapper{
+        margin-top: 40px;
+      }
+    .media-swiper-wishlist{
+        position: absolute;
+        right: 18px;
+        top: 0;
+        z-index: 2;
+      }
+    .media-swiper__gallery-top-wrapper{
+        padding-top: 28px;
+        padding-left: 70px;
+        padding-right: 70px;
+        margin-bottom: 40px;
+
+      }
+
+      @media(max-width: 1150px){
+        .qty-with-buy-buttons{
+          display: grid;
+          grid-template-columns: 0.7fr 1fr;
+        }
+
+        .main-success-message-product-page{
+          width: 70%;
+          left: -70%;
+        }
+      }
+
+      @media(max-width: 992px){
+        .media-swiper__gallery-top-wrapper{
+          padding-left: 0;
+          padding-right: 0;
+          margin-bottom: 7px;
+        }
+
+        .product-tabs-info__info-richtext{
+          padding-top: 0 !important;
+        }
+      }
+      @media(max-width: 500px){
+        .main-success-message-product-page{
+          width: 100%;
+          left: -100%;
+        }
+      }
+  {% endif %}
+</style>
+
+<div class="media-swiper">
+  <div class="media-swiper__wrapper">
+    <div class="media-swiper__gallery-top-wrapper">
+      <div class="media-swiper-wishlist">
+        <div class="swym-wishlist-button-bar"></div>
+      </div>
+      <div class="_swiper swiper gallery-top">
+        <div class="swiper-wrapper" {% if product.media.size > 0 %}{% else %}style="justify-content: center;"{% endif %}>
+          {% if product.media != blank %}
+          {% for media in product.media %}
+            <div class="swiper-slide">
+              <div class="gallery-top-item">
+                {% if media.media_type == 'image' %}
+                  {{
+                    media
+                    | image_url: width: master
+                    | image_tag: loading: 'lazy', class: 'media-swiper_image-top', id: id
+                  }}
+                {% elsif media.media_type == 'video' %}
+                  {{-
+                    media
+                    | video_tag:
+                      controls: false,
+                      autoplay: true,
+                      playsinline: true,
+                      muted: true,
+                      loop: true,
+                      preload: 'metadata',
+                      class: 'media-swiper_video media-swiper_video-top',
+                      id: id
+                  -}}
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+          {% else %}
+          {{ 'image' | placeholder_svg_tag }}
+        {% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="_swiper swiper gallery-thumbs">
+      <div class="swiper-wrapper">
+        {% for media in product.media %}
+          <div class="swiper-slide">
+            <div class="gallery-thumbs-item">
+              {% if media.media_type == 'image' %}
+                {{
+                  media
+                  | image_url: width: master
+                  | image_tag: loading: 'lazy', class: 'media-swiper_image-thumbs', id: id
+                }}
+              {% elsif media.media_type == 'video' %}
+                {{-
+                  media
+                  | video_tag:
+                    controls: false,
+                    autoplay: true,
+                    playsinline: true,
+                    muted: true,
+                    loop: true,
+                    preload: 'metadata',
+                    class: 'media-swiper_video media-swiper_video-thumbs',
+                    id: id
+                -}}
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const galleryProduct = () => {
+      var galleryThumbs = new Swiper('.gallery-thumbs', {
+        slidesPerView: 6,
+        spaceBetween: 8,
+        breakpoints: {
+          992: {
+            spaceBetween: 15,
+          },
+        },
+      });
+
+      var galleryTop = new Swiper('.gallery-top', {
+        spaceBetween: 10,
+        slidesPerView: 1,
+        thumbs: {
+          swiper: galleryThumbs,
+        },
+      });
+      const thumbs = document.querySelectorAll('.gallery-thumbs .swiper-slide');
+      thumbs.forEach((thumb, index) => {
+        thumb.addEventListener('click', () => {
+          galleryThumbs.slideTo(index);
+        });
+      });
+    };
+
+    document.addEventListener('shopify:section:load', () => {
+      galleryProduct();
+    });
+
+    galleryProduct();
+  });
+</script>

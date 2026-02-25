@@ -1,0 +1,141 @@
+{{ 'service-section.css' | asset_url | stylesheet_tag }}
+
+<div class="service-section main-container">
+  <nav role="navigation" class="page-breadcrumbs">
+    <a class="breadcrumbs__item-link" href="/"> Home </a>
+    {% render 'icons' with 'view-arrow' %}
+    <a class="breadcrumbs__item-link last" href="{{ page.url }}">
+      {{ page.title }}
+    </a>
+  </nav>
+  <div class="service-section__wrapper">
+    <div class="service-section__content">
+      <div class="service-section__banner">
+        <h2 class="service-section__banner-title">
+          {{ page.title }}
+        </h2>
+        {{ section.settings.image | image_url: width: 900 | image_tag: class: 'service-section__banner-image' }}
+      </div>
+      <div class="service-section__content-main">
+        {{ page.content |  replace: 'hr', ''  }}
+      </div>
+    </div>
+    <div class="service-section__wighits">
+      {% render 'contact-wighit' %}
+        <div class="service-section__wighits-rating">
+          <script type="text/javascript" id="__fbcw__cec37c5c-79fa-49ca-a6d1-c54a77fbee03">
+            'use strict';
+            !(function () {
+              window.FeedbackCompanyWidgets = window.FeedbackCompanyWidgets || { queue: [], loaders: [] };
+              var options = { uuid: 'cec37c5c-79fa-49ca-a6d1-c54a77fbee03', version: '1.2.1', prefix: '' };
+              if (void 0 === window.FeedbackCompanyWidget) {
+                if (
+                  (window.FeedbackCompanyWidgets.queue.push(options),
+                  !document.getElementById('__fbcw_FeedbackCompanyWidget'))
+                ) {
+                  var scriptTag = document.createElement('script');
+                  (scriptTag.onload = function () {
+                    if (window.FeedbackCompanyWidget)
+                      for (; 0 < window.FeedbackCompanyWidgets.queue.length; )
+                        (options = window.FeedbackCompanyWidgets.queue.pop()),
+                          window.FeedbackCompanyWidgets.loaders.push(new window.FeedbackCompanyWidgetLoader(options));
+                  }),
+                    (scriptTag.id = '__fbcw_FeedbackCompanyWidget'),
+                    (scriptTag.src = 'https://www.feedbackcompany.com/includes/widgets/feedback-company-widget.min.js'),
+                    document.body.appendChild(scriptTag);
+                }
+              } else window.FeedbackCompanyWidgets.loaders.push(new window.FeedbackCompanyWidgetLoader(options));
+            })();
+          </script>
+
+          <a href="{{ section.settings.sertificates_url }}" class="service-section__wighits-sertificates-link">
+            {{-
+              section.settings.sertificates_image
+              | image_url: width: 300
+              | image_tag: class: 'service-section__wighits-sertificates-image'
+            -}}
+          </a>
+        </div>
+      <div class="service-section__with-circle">
+        {% for block in section.blocks %}
+          <div class="service-section__with-circle__item">
+            {% render 'icons' with 'check' %}
+            <div class="service-section__with-circle-item-text">
+              {{ block.settings.text }}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Service page",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image"
+    },
+    {
+      "type": "header",
+      "content": "Wighits content"
+    },
+    {
+      "type": "image_picker",
+      "id": "wighit_icon",
+      "label": "Contact icon"
+    },
+    {
+      "type": "text",
+      "id": "wighit_title",
+      "label": "Contact title"
+    },
+    {
+      "type": "text",
+      "id": "wighit_subtitle",
+      "label": "Contact subtitle"
+    },
+    {
+      "type": "text",
+      "id": "wighit_text",
+      "label": "Contact button text"
+    },
+    {
+      "type": "url",
+      "id": "wighit_url",
+      "label": "Contact button URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "sertificates_image",
+      "label": "Sertificates image"
+    },
+    {
+      "type": "url",
+      "id": "sertificates_url",
+      "label": "Sertificates URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Text with check",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Service page"
+    }
+  ]
+}
+{% endschema %}

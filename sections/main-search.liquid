@@ -1,0 +1,580 @@
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'component-search.css' | asset_url | stylesheet_tag }}
+{{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
+{{ 'component-facets.css' | asset_url | stylesheet_tag }}
+
+<script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+
+<script src="{{ 'collection-scripts.js' | asset_url }}" defer="defer"></script>
+
+<script src="{{ 'main-search.js' | asset_url }}" defer="defer"></script>
+
+<style>
+  .template-search__search {
+    margin: 0 auto 3.5rem;
+    max-width: 74.1rem;
+  }
+
+  .template-search__search .search {
+    margin-top: 3rem;
+  }
+
+  .template-search--empty {
+    padding-bottom: 18rem;
+  }
+
+  .search__button .icon {
+    height: 1.8rem;
+  }
+</style>
+
+{%- liquid
+  assign sort_by = search.sort_by | default: search.default_sort_by
+  assign terms = search.terms | escape
+  assign search_url = '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
+-%}
+
+{% paginate search.results by section.settings.products_per_page %}
+  <div class="template-search{% unless search.performed and search.results_count > 0 %} template-search--empty{% endunless %} ">
+    <div class="template-search__header main-container">
+      <h1 class="h2 center">
+        {%- if search.performed -%}
+          {{- 'templates.search.title' | t -}}
+        {%- else -%}
+          {{- 'general.search.search' | t -}}
+        {%- endif -%}
+      </h1>
+      <div class="template-search__search">
+        {%- if settings.predictive_search_enabled -%}
+          <predictive-search data-loading-text="{{ 'accessibility.loading' | t }}">
+        {%- endif -%}
+        <main-search>
+          <form action="{{ routes.search_url }}" method="get" role="search" class="search">
+            <div class="field">
+              <input
+                class="search__input field__input"
+                id="Search-In-Template"
+                type="search"
+                name="q"
+                value="{{ search.terms | escape }}"
+                placeholder="{{ 'general.search.search' | t }}"
+                {%- if settings.predictive_search_enabled -%}
+                  role="combobox"
+                  aria-expanded="false"
+                  aria-owns="predictive-search-results"
+                  aria-controls="predictive-search-results"
+                  aria-haspopup="listbox"
+                  aria-autocomplete="list"
+                  autocorrect="off"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                {%- endif -%}
+              >
+              <label class="field__label" for="Search-In-Template">{{ 'general.search.search' | t }}</label>
+              <input name="options[prefix]" type="hidden" value="last">
+
+              {%- if settings.predictive_search_enabled -%}
+                <div class="predictive-search predictive-search--search-template" tabindex="-1" data-predictive-search>
+                  {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
+                </div>
+                <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+              {%- endif -%}
+
+              <button
+                type="reset"
+                class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}"
+                aria-label="{{ 'general.search.reset' | t }}"
+              >
+                <svg class="icon icon-close" aria-hidden="true" focusable="false">
+                  <use xlink:href="#icon-reset">
+                </svg>
+              </button>
+              <button type="submit" class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
+                <svg class="icon icon-search" aria-hidden="true" focusable="false">
+                  <use xlink:href="#icon-search">
+                </svg>
+              </button>
+            </div>
+          </form>
+        </main-search>
+        {%- if settings.predictive_search_enabled -%}
+          </predictive-search>
+        {%- endif -%}
+      </div>
+      {%- if search.performed -%}
+        {%- unless section.settings.enable_filtering or section.settings.enable_sorting -%}
+          {%- if search.results_count > 0 -%}
+            <p role="status">
+              {{ 'templates.search.results_with_count_and_term' | t: terms: search.terms, count: search.results_count }}
+            </p>
+          {%- endif -%}
+        {%- endunless -%}
+        {%- if search.results_count == 0 and search.filters == empty -%}
+          <p role="status">{{ 'templates.search.no_results' | t: terms: search.terms }}</p>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+    {%- if search.performed -%}
+
+      <div class="facets-vertical main-container facets-vertical-after">
+        <div class="category-with-filters">
+          <div class="category-with-filters-header desktop-hide">
+            <h3 class="category-with-filters-header-title">Filter</h3>
+            <div class="category-with-filters__close category-with-filters__close-svg">
+              {% render 'icons' with 'filter-close' %}
+            </div>
+          </div>
+          <details class="category-details" open>
+            <summary class="category-summary">
+              <span>Category</span>
+              {% render 'icons' with 'expand_more_down' %}
+            </summary>
+
+            <div class="category-collections">
+              {% assign index = 0 %}
+              {% for collection in collections %}
+                {% if collection.metafields.custom.category.value %}
+                  {% unless collection.url contains page.url %}
+                    <a
+                      href="{{ collection.url }}"
+                      class="category-collection-link"
+                      style="display: none;"
+                      data-index="{{ index }}"
+                    >
+                      {{- collection.title -}}
+                    </a>
+                    {% assign index = index | plus: 1 %}
+                  {% endunless %}
+                {% endif %}
+              {% endfor %}
+              <button id="see-all" style="display: none;">{{ 'products.facets.show_more' | t -}}</button>
+            </div>
+          </details>
+
+          {{ 'component-facets.css' | asset_url | stylesheet_tag }}
+          <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+          {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+            <aside
+              aria-labelledby="verticalTitle"
+              class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
+              id="main-collection-filters"
+              data-id="{{ section.id }}"
+            >
+              {% render 'facets',
+                results: search,
+                enable_filtering: section.settings.enable_filtering,
+                enable_sorting: section.settings.enable_sorting,
+                filter_type: section.settings.filter_type,
+                paginate: paginate
+              %}
+              <button class="category-with-filters__close desktop-hide apply-button-popup">Apply filters</button>
+            </aside>
+          {%- endif -%}
+        </div>
+        <div class="collecction-main-content">
+          {%- if search.results_count > 0 -%}
+              <div class="facets-with-view">
+                <facet-filters-form class="facets facets-vertical-sort no-js-hidden">
+                  <form class="facets-vertical-form" id="FacetSortForm">
+                    <div class="facet-filters sorting caption small-hide">
+                      <div class="facet-filters__field">
+                        <div class="select">
+                          {%- assign sort_by = search.sort_by | default: search.default_sort_by -%}
+                          <select
+                            name="sort_by"
+                            class="facet-filters__sort select__select"
+                            id="SortBy"
+                            aria-describedby="a11y-refresh-page-message"
+                          >
+                            {%- for option in search.sort_options -%}
+                              <option
+                                value="{{ option.value | escape }}"
+                                {% if option.value == sort_by %}
+                                  selected="selected"
+                                {% endif %}
+                              >
+                                {{ option.name | escape }}
+                              </option>
+                            {%- endfor -%}
+                          </select>
+                          {% render 'icons' with 'expand_more_down' %}
+                        </div>
+                      </div>
+                      <noscript>
+                        <button type="submit" class="facets__button-no-js button button--secondary">
+                          {{ 'products.facets.sort_button' | t }}
+                        </button>
+                      </noscript>
+                    </div>
+  
+                    <div class="product-count-vertical small-hide" role="status">
+                      <h2 class="product-count__text text-body">
+                        <span id="ProductCountDesktop">
+                          {%- if search.results_count == 1 -%}
+                            {{ 'products.facets.item_count.one' | t: count: search.results_count }}
+                          {%- else -%}
+                            {{ 'products.facets.item_count.other' | t: count: search.results_count }}
+                          {%- endif -%}
+                        </span>
+                      </h2>
+                      {%- render 'loading-spinner' -%}
+                    </div>
+                  </form>
+                </facet-filters-form>
+                <div class="filter-popup-button-wrapper">
+                  <button class="filter-popup-button">
+                    {% render 'icons' with 'filters' %}
+                    <span>Filter</span>
+                  </button>
+                </div>
+                <div class="view-selector">
+                  <div class="view-selector-wrapper">
+                    <label class="view-selector__label  view-selector__label--grid-view">
+                      <input type="radio" name="viewType" value="grid-view" checked>
+                      <div class="view-selector__button">
+                        <svg
+                          width="25"
+                          height="24"
+                          viewBox="0 0 25 24"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                          class="grid-icon"
+                        >
+                          <path d="M11.6602 3H3.66016V11H11.6602V3Z" fill="#1C1C1C"/>
+                          <path d="M11.6602 13H3.66016V21H11.6602V13Z" fill="#1C1C1C"/>
+                          <path d="M21.6602 3H13.6602V11H21.6602V3Z" fill="#1C1C1C"/>
+                          <path d="M21.6602 13H13.6602V21H21.6602V13Z" fill="#1C1C1C"/>
+                        </svg>
+                      </div>
+                    </label>
+                    <label class="view-selector__label view-selector__label--line-view">
+                      <input type="radio" name="viewType" value="line-view">
+                      <div class="view-selector__button">
+                        <svg
+                          width="25"
+                          height="24"
+                          viewBox="0 0 25 24"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                          class="line-icon"
+                        >
+                          <path d="M21.3301 8H3.33008V4H21.3301V8ZM21.3301 10H3.33008V14H21.3301V10ZM21.3301 16H3.33008V20H21.3301V16Z" fill="#1C1C1C"/>
+                        </svg>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+            {%- assign base_url = search.url | split: '?' | first -%}
+            {%- assign search_terms = search.terms | escape -%}
+            {%- assign sort_by = search.sort_by | default: search.default_sort_by -%}
+
+            {%- assign new_url = base_url | append: '?q=' | append: search_terms | append: '&sort_by=' | append: sort_by -%}
+
+            <div class="active-facets active-facets-mobile active-facets-mobile__collection-main">
+              {%- for filter in search.filters -%}
+                {%- for value in filter.active_values -%}
+                  <facet-remove>
+                    <a href="{{ value.url_to_remove }}" class="active-facets__button active-facets__button--light">
+                      <span class="active-facets__button-inner button button--tertiary">
+                        {{ value.label | escape }}
+                        {% render 'icons' with 'filter-close' %}
+                        <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
+                      </span>
+                    </a>
+                  </facet-remove>
+                {%- endfor -%}
+    
+                {%- if filter.type == 'price_range' -%}
+                  {%- if filter.max_value.value != blank or filter.min_value.value != blank -%}
+                    <facet-remove>
+                    <a href="{{ filter.url_to_remove }}" class="active-facets__button">
+                      <span class="active-facets__button-inner button button--tertiary">
+                      {%- if section.settings.show_filter_group_name -%}
+                        {{- filter.label }}: {{ filter.min_value.value | default: 0 | money_without_trailing_zeros }} - {{ filter.max_value.value | default: filter.range_max | money_without_trailing_zeros -}}
+                      {%- else -%}
+                        {{- filter.min_value.value | default: 0 | money_without_trailing_zeros }} - {{ filter.max_value.value | default: filter.range_max | money_without_trailing_zeros -}}
+                      {%- endif -%}
+                      {% render 'icons' with 'filter-close' %}
+                      </span>
+                      </a>
+                    </facet-remove>
+                    {%- assign active_values_count = active_values_count | plus: 1 -%}
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+           
+              <facet-remove class="active-facets__button-wrapper">
+                <a href="{{ new_url }}" class="active-facets__button-remove collection-hero-show-more">
+                  <span>{{ 'products.facets.clear_all' | t }}</span>
+                </a>
+              </facet-remove>
+            </div>
+            <div class="product-count desktop-hide" role="status">
+              <h2 class="product-count__text text-body">
+                <span id="ProductCount">
+                  {%- if search.results_count -%}
+                    {%- if search.results_count == 1 -%}
+                      {{ 'products.facets.item_count.one' | t: count: search.results_count }}
+                    {%- else -%}
+                      {{ 'products.facets.item_count.other' | t: count: search.results_count }}
+                    {%- endif -%}
+                  {%- endif -%}
+                </span>
+              </h2>
+              {%- render 'loading-spinner' -%}
+            </div>
+          <div class="product-grid-container" id="ProductGridContainer">
+            {%- if search.results.size == 0 and search.filters != empty -%}
+              <div
+                class="template-search__results collection collection--empty main-container"
+                id="product-grid"
+                data-id="{{ section.id }}"
+              >
+                <div class="loading-overlay gradient"></div>
+                <div class="title-wrapper center">
+                  <h2 class="title title--primary">
+                    {{ 'sections.collection_template.empty' | t -}}
+                    <br>
+                    {{
+                      'sections.collection_template.use_fewer_filters_html'
+                      | t: link: search_url, class: 'underlined-link link'
+                    }}
+                  </h2>
+                </div>
+              </div>
+            {%- else -%}
+              <div
+                class="template-search__results collection main-container main-container-product-grid"
+                id="product-grid"
+                data-id="{{ section.id }}"
+              >
+                <div class="loading-overlay gradient">{%- render 'loading-spinner' -%}</div>
+                <ul
+                  id="product-grid"
+                  data-id="{{ section.id }}"
+                  class="product-grid collection-product-grid view-grid"
+                >
+                  {%- for item in search.results -%}
+                    {% assign lazy_load = false %}
+                    {%- if forloop.index > 2 -%}
+                      {%- assign lazy_load = true -%}
+                    {%- endif -%}
+
+                    <li class="collection-grid__item">
+                      {%- case item.object_type -%}
+                        {%- when 'product' -%}
+                          <div class="collection-products__item">
+                            <button aria-label="Add to Wishlist" data-with-epi="true" class="swym-button swym-add-to-wishlist-view-product product_{{product.id}}" data-swaction="addToWishlist" data-product-id="{{product.id | json}}" data-variant-id="{{product.variants[0].id}}" data-product-url="{{ shop.url }}{{ product.url }}">
+                              </button>
+                            <a href="{{ item.url }}" class="collection-products__image-wrapper">
+                              {% if item.featured_image != blank %}
+                                {{
+                                  item.featured_image
+                                  | image_url: width: 800
+                                  | image_tag: loading: 'lazy', class: 'collection-products__item-image'
+                                }}
+                                {% else %}
+                                {{ 'product-1' | placeholder_svg_tag: 'collection-products__item-image' }}
+                              {% endif %}
+                              {% assign first_variant = item.variants.first %}
+
+                              {% if item.available and first_variant.inventory_quantity > 0 or first_variant.inventory_policy == 'continue' %}
+                                <product-form class="view-grid-form">
+                                  <div class="main-success-message">
+                                    <p>{{ 'general.cart.item_added' | t }}!</p>
+                                  </div>
+                                  {%- form 'product', item, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                                    <input
+                                      type="hidden"
+                                      name="id"
+                                      value="{{ item.selected_or_first_available_variant.id }}"
+                                    >
+                                    <button type="submit" class="collection-products__item-button add-to-cart-button" data-product-artnr="{{ item.metafields.custom.product_king_artnr }}">
+                                      <div class="loading-overlay__spinner" style="display: none; !important"></div>
+                                      {% render 'icons' with 'small-cart' %}
+                                      <span>{{ 'products.product.add_to_cart' | t }}</span>
+                                    </button>
+                                  {%- endform -%}
+                                </product-form>
+                              {% endif %}
+                            </a>
+                            <div class="collection-products__info-wrapper">
+                              <a class="collection-products__product-title" href="{{ item.url }}">
+                                {{ item.title }}
+                              </a>
+                               {% if item.tags contains 'ReducedVatRate' %}
+                         {% render 'price-with-vat-min',
+                                item: item,
+                                compare_at_price_add: true,
+                                compare_at_price_class: 'collection-products__compare_at_price-price',
+                                price_class: 'collection-products__product-price'
+                              %}
+                          {% else %}
+                          {% render 'price-with-vat',
+                                item: item,
+                                compare_at_price_add: true,
+                                compare_at_price_class: 'collection-products__compare_at_price-price',
+                                price_class: 'collection-products__product-price'
+                              %}
+                        {% endif %}
+                          
+                              <div class="collection-products__product-description">
+                                <p>
+                                  {{ item.metafields.custom.description_for_product_card }}
+                                </p>
+                              </div>
+                            
+                         
+         
+                              {% if item.available and first_variant.inventory_quantity > 0 %}
+                                <div class="collection-products__available">
+                                  {% render 'icons' with 'checked' %}
+                                  <p>{{ 'products.product.inventory_in_stock' | t }}</p>
+                                </div>
+                              {% elsif first_variant.inventory_policy == 'continue' %}
+                                <div class="collection-products__available">
+                                  {% render 'icons' with 'checked' %}
+                                  <p>{{- 'products.product.inventory_out_of_stock_continue_selling' | t -}}</p>
+                                </div>
+                              {% else %}
+                                <div class="product--out-of-stock collection-products__out-of-stock">
+                                 
+                                  <p>{{- 'products.product.inventory_out_of_stock' | t -}}</p>
+                                </div>
+                              {% endif %}
+                              {% if item.available and first_variant.inventory_quantity > 0 or first_variant.inventory_policy == 'continue' %}
+                                <product-form class="line-view-form">
+                                  <div class="main-success-message main-success-collection-page">
+                                    <p>{{ 'general.cart.item_added' | t }}!</p>
+                                  </div>
+                                  {%- form 'product', item, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                                    <input
+                                      type="hidden"
+                                      name="id"
+                                      value="{{ item.selected_or_first_available_variant.id }}"
+                                    >
+                                    <button type="submit" class="collection-products__item-button add-to-cart-button" data-product-artnr="{{ item.metafields.custom.product_king_artnr }}">
+                                      <div class="loading-overlay__spinner" style="display: none; !important"></div>
+                                      {% render 'icons' with 'small-cart' %}
+                                      <span>{{ 'products.product.add_to_cart' | t }}</span>
+                                    </button>
+                                  {%- endform -%}
+                                </product-form>
+                              {% endif %}
+                            </div>
+                          </div>
+                        {%- when 'article' -%}
+                          {% render 'article-card',
+                            article: item,
+                            show_image: true,
+                            show_date: section.settings.article_show_date,
+                            show_author: section.settings.article_show_author,
+                            show_badge: true,
+                            lazy_load: lazy_load
+                          %}
+                        {%- when 'page' -%}
+                          <div class="article-card-wrapper card-wrapper underline-links-hover">
+                            <div
+                              class="card card--card card--text ratio color-{{ settings.blog_card_color_scheme }}"
+                              style="--ratio-percent: 100%;"
+                            >
+                              <div class="card__content">
+                                <div class="card__information">
+                                  <h3 class="card__heading">
+                                    <a href="{{ item.url }}" class="full-unstyled-link">
+                                      {{ item.title | truncate: 50 | escape }}
+                                    </a>
+                                  </h3>
+                                </div>
+                                <div class="card__badge {{ settings.badge_position }}">
+                                  <span class="badge color-{{ settings.color_schemes | first }}">
+                                    {{- 'templates.search.page' | t -}}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                      {%- endcase -%}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+                {%- if paginate.pages > 1 -%}
+                  {% render 'pagination', paginate: paginate %}
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+{% endpaginate %}
+{% if section.settings.image_shape == 'arch' %}
+  {% render 'mask-arch' %}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.main-search.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 6,
+      "max": 36,
+      "step": 1,
+      "default": 9,
+      "label": "t:sections.main-collection-product-grid.settings.products_per_page.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "default": true,
+      "label": "t:sections.main-collection-product-grid.settings.enable_filtering.label",
+      "info": "t:sections.main-collection-product-grid.settings.enable_filtering.info"
+    },
+    {
+      "type": "select",
+      "id": "filter_type",
+      "options": [
+        {
+          "value": "vertical",
+          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__2.label"
+        }
+      ],
+      "default": "vertical",
+      "label": "t:sections.main-collection-product-grid.settings.filter_type.options__2.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "default": true,
+      "label": "t:sections.main-collection-product-grid.settings.enable_sorting.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-search.settings.header__2.content",
+      "info": "t:sections.main-search.settings.header__2.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "article_show_date",
+      "default": true,
+      "label": "t:sections.main-search.settings.article_show_date.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "article_show_author",
+      "default": false,
+      "label": "t:sections.main-search.settings.article_show_author.label"
+    }
+  ]
+}
+{% endschema %}
